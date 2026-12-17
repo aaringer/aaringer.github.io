@@ -21,6 +21,10 @@ footer:
   copyright:
     notice: '© {year} Alexandra S. Aringer. All rights reserved.'
 
+# Mesa theme: browser tab title and link-preview picture
+tab_title: "Alexa Aringer, M.S. – Ph.D. Student"
+share_image: images/mesa-share.png
+
 # Mesa theme: home page artwork.
 #   images/mesa-hero.svg            = crisp strata with fine lines
 #   images/mesa-hero-watercolor.svg = looser, wetter watercolor
