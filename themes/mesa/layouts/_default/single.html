@@ -1,0 +1,25 @@
+{{ define "main" }}
+<article class="page-single">
+  <div class="container container-narrow">
+    <header class="page-header">
+      <h1 class="page-title">{{ .Title }}</h1>
+      {{ with .Params.summary }}<p class="page-subtitle">{{ . }}</p>{{ end }}
+      {{ if .Date }}<p class="page-date">{{ .Date.Format "January 2, 2006" }}</p>{{ end }}
+      {{ if .Params.tags }}
+      <div class="tag-list">
+        {{ range .Params.tags }}<span class="tag">{{ . }}</span>{{ end }}
+      </div>
+      {{ end }}
+    </header>
+    <div class="page-content">
+      {{ .Content }}
+    </div>
+    {{/* Back link only for pages that sit inside a list (not stand-alone pages like Values) */}}
+    {{ with .Parent }}{{ if and (not .IsHome) .File (ne .RelPermalink $.RelPermalink) }}
+    <div class="page-back">
+      <a href="{{ .RelPermalink }}" class="back-link">← Back to {{ .Title }}</a>
+    </div>
+    {{ end }}{{ end }}
+  </div>
+</article>
+{{ end }}

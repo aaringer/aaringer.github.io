@@ -1,8 +1,7 @@
 ---
 title: Resources
-button:
-  text: Grad Sch 101 Doc
-  url: https://www.dropbox.com/scl/fi/pw28igww48evhr505y6u8/Grad-Sch-101-Mentee-Resources.docx?rlkey=s793n0c9ohfkykmxaecwiviie&st=9gmttsbi&dl=0
+# The Resources section has no page of its own: it is a menu heading with two
+# subpages (mental-health/, applying/ and in-grad-school/). Visiting /resources/ forwards here:
+layout: redirect
+redirect_to: /resources/mental-health/
 ---
-
-I am committed to demystifying barriers in the psychology graduate school admissions process. Below is a link to a list of resources I used during my own application journey, as well as additional resources I've discovered during graduate school.

@@ -1,5 +1,23 @@
 ---
 title: Values
----
+type: values
 
-I am a clinical scientist guided by values of equity, integration, and respect for lived experience. My work is grounded in the belief that adversity-related suffering is not biologically predetermined nor reflective of individual failure, but emerges from developmental, intergenerational, and systemic processes. By identifying modifiable mechanisms across levels of analysis, I aim to inform equitable prevention and early intervention strategies that interrupt intergenerational pathways of harm.
+# values_lead is the big line above the cards; *asterisks* make a word gradient-italic,
+# like the home page tagline.
+# Each value is a card. `title` is optional (a small label); `text` completes
+# the sentence in `values_lead`. Add, remove or reorder freely.
+values_lead: I strive to be a *scientist*, *clinician*, and *mentor* who…
+values:
+  - title: Equity
+    text: centers equity in research, clinical care, and who gets a seat at the table
+  - title: Lived Experience
+    text: honors lived experience as expertise and partners with the communities I study
+  - title: Integration
+    text: integrates biology, development, and context across levels of analysis
+  - title: Context over Blame
+    text: understands suffering as shaped by systems and history, not individual failure
+  - title: Prevention
+    text: works to interrupt intergenerational pathways of harm through prevention and early intervention
+  - title: Access
+    text: names and removes barriers for first-generation and underrepresented students
+---

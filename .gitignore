@@ -9,8 +9,12 @@ public */
 resources/
 !content/resources/
 !themes/darkacademia/layouts/resources/
+!themes/mesa/layouts/resources/
 
 # macOS
 .DS_Store
 assets/.DS_Store
 layouts/.DS_Store
+
+# Local tools (Hugo binary for previews)
+.tools/

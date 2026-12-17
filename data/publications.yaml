@@ -2,12 +2,21 @@
 # Add new entries to the appropriate list below.
 # Each entry appears as a row on the Publications page, grouped by year.
 # Images: place files in static/uploads/ and reference as /uploads/filename.png
+#
+# Status codes: use these in place of a year for work that isn't out yet.
+#   Publications                      Presentations
+#     9999  In Press  (peer-reviewed)     9999  Accepted
+#     9998  Revise & Resubmit             8888  Submitted
+#     8888  Under Review
+#     7777  In Preparation
+# Real years (and In Press) are listed under "Peer-Reviewed"; 9998, 8888 and
+# 7777 are listed under "Manuscripts". Change the code to the year once published.
 
 publications:
 
   - title: "Timing Matters: Testing Theoretical Models of Stress Exposure Across the Lifespan for Hair Cortisol Concentrations During Pregnancy and Postnatally"
     author: "Chen, S.K., Isenhour, J., Speck, B., Tacana, T., **Aringer, A. S.**, Crowell, S. E., Conradt, E., & Raby, K. L."
-    year: 9999
+    year: 8888
     type: "article-journal"
     venue: "*Developmental Psychobiology*"
     tags: []
@@ -41,7 +50,7 @@ publications:
     
   - title: "Validation of the john henryism active coping scale among high-achieving Black, Asian American and Pacific Islander, and Latine adolescents"
     author: "Meza Lazaro, Y., Arce, M. A., Son, T. H., Fung, J., **Aringer, A. S.**, Doan, S. N., Adjah, F. S., & Lau, A."
-    year: 9999
+    year: 9998
     type: "article-journal"
     venue: "*American Journal of Orthopsychiatry*"
     tags: [John Henryism, Psychometrics, Adolescent Mental Health, Cultural Psychology, Measurement Validation]

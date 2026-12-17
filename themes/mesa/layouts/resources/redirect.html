@@ -1,0 +1,12 @@
+{{- $to := .Params.redirect_to | relURL -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode | default "en" }}">
+<head>
+  <title>{{ .Title }} | {{ site.Title }}</title>
+  <link rel="canonical" href="{{ $to | absURL }}">
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0; url={{ $to }}">
+</head>
+<body><a href="{{ $to }}">{{ .Title }}</a></body>
+</html>

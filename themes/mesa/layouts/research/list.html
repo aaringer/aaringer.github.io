@@ -1,0 +1,242 @@
+{{ define "main" }}
+{{ $pubs   := sort (site.Data.publications.publications | default slice) "year" "desc" }}
+{{ $presns := sort (site.Data.publications.presentations | default slice) "year" "desc" }}
+
+{{/* Placeholder years mark a status (see data/publications.yaml and partials/pub-status.html).
+     Anything below 7000 is a real year. */}}
+{{ $inPress   := where $pubs "year" 9999 }}
+{{ $rr        := where $pubs "year" 9998 }}
+{{ $review    := where $pubs "year" 8888 }}
+{{ $prep      := where $pubs "year" 7777 }}
+{{ $published := where $pubs "year" "lt" 7000 }}
+{{ $accepted  := where $presns "year" 9999 }}
+{{ $submitted := where $presns "year" 8888 }}
+{{ $presDone  := where $presns "year" "lt" 7000 }}
+
+{{ $peerCount := add (len $published) (len $inPress) }}
+{{ $msCount := add (add (len $rr) (len $review)) (len $prep) }}
+
+{{ $pubYears := slice }}{{ range $published }}{{ if not (in $pubYears .year) }}{{ $pubYears = $pubYears | append .year }}{{ end }}{{ end }}
+{{ $presYears := slice }}{{ range $presDone }}{{ if not (in $presYears .year) }}{{ $presYears = $presYears | append .year }}{{ end }}{{ end }}
+
+{{ $firstCount := 0 }}
+{{ range $pubs }}{{ if hasPrefix (trim .author " ") "**Aringer" }}{{ $firstCount = add $firstCount 1 }}{{ end }}{{ end }}
+
+{{ $types := slice }}{{ range ($pubs | append $presns) }}{{ if not (in $types .type) }}{{ $types = $types | append .type }}{{ end }}{{ end }}
+
+{{/* Sidebar link helper data: id, label, count */}}
+{{ $peerLinks := slice }}
+{{ with $inPress }}{{ $peerLinks = $peerLinks | append (dict "id" "pub-in-press" "label" "In press" "n" (len .)) }}{{ end }}
+{{ range $pubYears }}{{ $peerLinks = $peerLinks | append (dict "id" (printf "pub-%d" .) "label" (string .) "n" (len (where $published "year" .))) }}{{ end }}
+{{ $msLinks := slice }}
+{{ with $rr }}{{ $msLinks = $msLinks | append (dict "id" "ms-rr" "label" "Revise & resubmit" "n" (len .)) }}{{ end }}
+{{ with $review }}{{ $msLinks = $msLinks | append (dict "id" "ms-review" "label" "Under review" "n" (len .)) }}{{ end }}
+{{ with $prep }}{{ $msLinks = $msLinks | append (dict "id" "ms-prep" "label" "In preparation" "n" (len .)) }}{{ end }}
+{{ $presLinks := slice }}
+{{ with $accepted }}{{ $presLinks = $presLinks | append (dict "id" "pres-accepted" "label" "Accepted" "n" (len .)) }}{{ end }}
+{{ with $submitted }}{{ $presLinks = $presLinks | append (dict "id" "pres-submitted" "label" "Submitted" "n" (len .)) }}{{ end }}
+{{/* Presentation years 2022 and earlier share one sidebar link */}}
+{{ $older := slice }}{{ $olderN := 0 }}
+{{ range $presYears }}
+  {{ $n := len (where $presDone "year" .) }}
+  {{ if gt . 2022 }}{{ $presLinks = $presLinks | append (dict "id" (printf "pres-%d" .) "label" (string .) "n" $n) }}
+  {{ else }}{{ $older = $older | append (printf "pres-%d" .) }}{{ $olderN = add $olderN $n }}{{ end }}
+{{ end }}
+{{ with $older }}{{ $presLinks = $presLinks | append (dict "id" (delimit . " ") "label" "2022 & earlier" "n" $olderN) }}{{ end }}
+
+<section class="page-list research-page">
+  <div class="container">
+    <header class="list-header">
+      <p class="eyebrow">Research</p>
+      <h1 class="page-title">Publications &amp; Presentations</h1>
+      <dl class="research-stats">
+        <div><dt>Peer-reviewed</dt><dd>{{ $peerCount }}</dd><p class="stat-note">published or in press</p></div>
+        {{ if $msCount }}<div><dt>Works in progress</dt><dd>{{ $msCount }}</dd><p class="stat-note">in revision, review or prep</p></div>{{ end }}
+        <div><dt>Presentations</dt><dd>{{ len $presns }}</dd><p class="stat-note">talks, posters &amp; symposia</p></div>
+        {{ if $firstCount }}<div><dt>First author</dt><dd>{{ $firstCount }}</dd><p class="stat-note">publications</p></div>{{ end }}
+      </dl>
+    </header>
+
+    <div class="research-layout">
+
+      {{/* ── Sidebar: search, filters, jump links ── */}}
+      <aside class="research-nav" aria-label="Find research">
+        <label class="visually-hidden" for="pub-search">Search publications and presentations</label>
+        <div class="research-tools">
+          <div class="research-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input type="search" id="pub-search" placeholder="Search research" autocomplete="off">
+          </div>
+          <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-chips" aria-label="Show filters">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            <span class="filter-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="filter-chips" id="filter-chips" role="group" aria-label="Filter by type">
+          <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="first" aria-pressed="false">First author</button>
+          <button type="button" class="chip" data-filter="symposium" aria-pressed="false">Symposia</button>
+          {{ range $types }}<button type="button" class="chip" data-filter="{{ . }}" aria-pressed="false">{{ partial "pub-type-label.html" . }}s</button>{{ end }}
+        </div>
+
+        <nav class="research-toc" aria-label="Jump to">
+          {{ range (slice
+              (dict "id" "peer-reviewed" "label" "Peer-reviewed" "n" $peerCount "links" $peerLinks)
+              (dict "id" "manuscripts" "label" "Works in Progress" "n" $msCount "links" $msLinks)
+              (dict "id" "presentations" "label" "Presentations" "n" (len $presns) "links" $presLinks)) }}
+          {{ if .n }}
+          <a class="toc-section" href="#{{ .id }}">{{ .label }} <span class="toc-count" data-count-for="{{ .id }}">{{ .n }}</span></a>
+          <ul>
+            {{ range .links }}<li><a href="#{{ index (split .id " ") 0 }}">{{ .label }} <span class="toc-count" data-count-for="{{ .id }}">{{ .n }}</span></a></li>{{ end }}
+          </ul>
+          {{ end }}
+          {{ end }}
+        </nav>
+      </aside>
+
+      {{/* ── Lists ── */}}
+      <div class="research-main">
+        <p class="research-empty" id="research-empty" hidden>Nothing matches that search. <button type="button" class="link-reset" id="research-reset">Clear filters</button></p>
+
+        <h2 class="pub-group-title" id="h-publications">Publications</h2>
+        <p class="pub-legend">My name is in bold. Links to papers appear under each entry.</p>
+
+        <section class="pubs-section" id="peer-reviewed" aria-labelledby="h-peer">
+          <h3 class="pub-section-heading" id="h-peer">Peer-Reviewed</h3>
+          {{ partial "pub-group.html" (dict "id" "pub-in-press" "label" "In Press" "items" $inPress "compact" false) }}
+          {{ range $pubYears }}
+          {{ partial "pub-group.html" (dict "id" (printf "pub-%d" .) "label" (string .) "items" (where $published "year" .) "compact" false) }}
+          {{ end }}
+        </section>
+
+        {{ if $msCount }}
+        <section class="pubs-section pubs-manuscripts" id="manuscripts" aria-labelledby="h-ms">
+          <div class="section-split" aria-hidden="true">{{ partial "divider.html" }}</div>
+          <h3 class="pub-section-heading" id="h-ms">Works in Progress</h3>
+          <p class="pub-legend">Manuscripts in revision, under review, or in preparation; not yet accepted.</p>
+          {{ partial "pub-group.html" (dict "id" "ms-rr" "label" "Revise & Resubmit" "items" $rr "compact" false) }}
+          {{ partial "pub-group.html" (dict "id" "ms-review" "label" "Under Review" "items" $review "compact" false) }}
+          {{ partial "pub-group.html" (dict "id" "ms-prep" "label" "In Preparation" "items" $prep "compact" false) }}
+        </section>
+        {{ end }}
+
+        <section class="pubs-section" id="presentations" aria-labelledby="h-presentations">
+          <div class="section-split" aria-hidden="true">{{ partial "divider.html" }}</div>
+          <h2 class="pub-group-title" id="h-presentations">Presentations</h2>
+          {{ partial "pub-group.html" (dict "id" "pres-accepted" "label" "Accepted" "items" $accepted "compact" true) }}
+          {{ partial "pub-group.html" (dict "id" "pres-submitted" "label" "Submitted" "items" $submitted "compact" true) }}
+          {{ range $presYears }}
+          {{ partial "pub-group.html" (dict "id" (printf "pres-%d" .) "label" (string .) "items" (where $presDone "year" .) "compact" true) }}
+          {{ end }}
+          {{ if not $presns }}<p class="pub-placeholder">Presentations will appear here.</p>{{ end }}
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var search = document.getElementById('pub-search');
+    var chips = document.querySelectorAll('.filter-chips .chip');
+    var items = document.querySelectorAll('.research-main .pub-item');
+    var groups = document.querySelectorAll('.research-main .year-group');
+    var sections = document.querySelectorAll('.research-main .pubs-section');
+    var empty = document.getElementById('research-empty');
+    var filter = 'all';
+
+    // A sidebar badge can cover several groups (e.g. "2022 & earlier")
+    var counts = {};
+    function refreshBadges() {
+      document.querySelectorAll('[data-count-for]').forEach(function (badge) {
+        var ids = badge.dataset.countFor.split(' ');
+        var n = 0, firstShown = null;
+        ids.forEach(function (id) { n += counts[id] || 0; if (!firstShown && counts[id]) firstShown = id; });
+        badge.textContent = n;
+        var li = badge.closest('li');
+        if (li) li.hidden = n === 0;
+        if (firstShown) badge.parentNode.setAttribute('href', '#' + firstShown);
+      });
+    }
+
+    function apply() {
+      var q = search.value.trim().toLowerCase();
+      items.forEach(function (el) {
+        var okText = !q || el.dataset.search.indexOf(q) !== -1;
+        var okType = filter === 'all'
+          || (filter === 'first' && el.dataset.first === '1')
+          || (filter === 'symposium' && el.dataset.symposium === '1')
+          || el.dataset.type === filter;
+        el.hidden = !(okText && okType);
+      });
+      var total = 0;
+      groups.forEach(function (g) {
+        var n = g.querySelectorAll('.pub-item:not([hidden])').length;
+        g.hidden = n === 0;
+        counts[g.id] = n;
+      });
+      sections.forEach(function (s) {
+        var n = s.querySelectorAll('.pub-item:not([hidden])').length;
+        s.hidden = n === 0;
+        counts[s.id] = n;
+        total += n;
+      });
+      empty.hidden = total !== 0;
+      refreshBadges();
+      var pubHead = document.getElementById('h-publications');
+      var legend = pubHead.nextElementSibling;
+      var noPubs = ['peer-reviewed', 'manuscripts'].every(function (id) { var el = document.getElementById(id); return !el || el.hidden; });
+      pubHead.hidden = legend.hidden = noPubs;
+      toggle.classList.toggle('has-filter', filter !== 'all');
+    }
+
+    search.addEventListener('input', apply);
+
+    // Filter button shows and hides the filter chips
+    var toggle = document.getElementById('filter-toggle');
+    var panel = document.getElementById('filter-chips');
+    toggle.addEventListener('click', function () {
+      var open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', open);
+      toggle.setAttribute('aria-label', open ? 'Hide filters' : 'Show filters');
+      panel.classList.toggle('is-open', open);
+    });
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        filter = chip.dataset.filter;
+        chips.forEach(function (c) {
+          var on = c === chip;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-pressed', on);
+        });
+        apply();
+      });
+    });
+    document.getElementById('research-reset').addEventListener('click', function () {
+      search.value = '';
+      chips[0].click();
+      search.focus();
+    });
+
+    // Highlight the year you are reading in the sidebar
+    if ('IntersectionObserver' in window) {
+      var links = {};
+      document.querySelectorAll('.research-toc a').forEach(function (a) {
+        var badge = a.querySelector('[data-count-for]');
+        var ids = badge ? badge.dataset.countFor.split(' ') : [a.getAttribute('href').slice(1)];
+        ids.forEach(function (id) { links[id] = a; });
+      });
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          Object.keys(links).forEach(function (k) { links[k].classList.remove('is-current'); });
+          var link = links[e.target.id];
+          if (link) link.classList.add('is-current');
+        });
+      }, { rootMargin: '-25% 0px -65% 0px' });
+      groups.forEach(function (g) { spy.observe(g); });
+    }
+  })();
+</script>
+{{ end }}

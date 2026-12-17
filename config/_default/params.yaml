@@ -20,3 +20,11 @@ header:
 footer:
   copyright:
     notice: '© {year} Alexandra S. Aringer. All rights reserved.'
+
+# Mesa theme: home page artwork.
+#   images/mesa-hero.svg            = crisp strata with fine lines
+#   images/mesa-hero-watercolor.svg = looser, wetter watercolor
+hero_art: images/mesa-hero-watercolor.svg
+
+# Mesa theme: "Download CV" button in the Connect card
+cv_url: https://www.dropbox.com/scl/fi/j64f4wi1w8k58hac0dfzw/AlexaAringer_CV.docx?rlkey=384di98t0j1dou15sq8zn388q&st=7qtdpbfx&dl=0

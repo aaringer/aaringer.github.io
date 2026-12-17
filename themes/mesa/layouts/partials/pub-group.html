@@ -1,0 +1,8 @@
+{{/* A labelled group of entries (a year or a status).
+     Call with (dict "id" "pub-2026" "label" "2026" "items" $list "compact" false) */}}
+{{ with .items }}
+<div class="year-group{{ if $.compact }} year-group-compact{{ end }}" id="{{ $.id }}">
+  <div class="year-divider"><h4 class="year-label">{{ $.label }}</h4></div>
+  {{ range . }}{{ partial "pub-item.html" (dict "p" . "compact" $.compact) }}{{ end }}
+</div>
+{{ end }}

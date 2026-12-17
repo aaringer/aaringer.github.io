@@ -1,0 +1,17 @@
+{{- $t := . -}}
+{{- if eq $t "article-journal" }}Journal Article
+{{- else if eq $t "paper-conference" }}Conference Paper
+{{- else if eq $t "book-chapter" }}Book Chapter
+{{- else if eq $t "thesis" }}Thesis
+{{- else if eq $t "dissertation" }}Dissertation
+{{- else if eq $t "preprint" }}Preprint
+{{- else if eq $t "talk" }}Talk
+{{- else if eq $t "invited-talk" }}Invited Talk
+{{- else if eq $t "poster" }}Poster
+{{- else if eq $t "workshop" }}Workshop
+{{- else if eq $t "panel" }}Panel
+{{- else if eq $t "symposium-talk" }}Symposium Talk
+{{- else if eq $t "symposium-chair" }}Symposium Chair
+{{- else if eq $t "symposium-co-chair" }}Symposium Co-Chair
+{{- else if eq $t "symposium-discussant" }}Symposium Discussant
+{{- else }}{{ $t | humanize | title }}{{ end -}}

@@ -22,8 +22,21 @@ main:
     url: /clinical/
     weight: 45
   - name: Resources
-    url: /resources/
+    identifier: resources
+    url: /resources/mental-health/
     weight: 50
+  - name: Mental Health
+    parent: resources
+    url: /resources/mental-health/
+    weight: 1
+  - name: Applying to Grad School
+    parent: resources
+    url: /resources/applying/
+    weight: 2
+  - name: Navigating Grad School
+    parent: resources
+    url: /resources/in-grad-school/
+    weight: 3
   # - name: Experience
   #   url: /experience/
   #   weight: 60

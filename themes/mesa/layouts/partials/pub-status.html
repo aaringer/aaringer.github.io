@@ -1,0 +1,19 @@
+{{/* Turns a placeholder year into a status label.
+     Call with (dict "year" .year "kind" "pub" | "pres"); returns "" for a real year.
+
+       Publications              Presentations
+       9999  In Press            9999  Accepted
+       9998  Revise & Resubmit   8888  Submitted
+       8888  Under Review
+       7777  In Preparation                                          */}}
+{{ $y := int .year }}
+{{ $label := "" }}
+{{ if eq .kind "pres" }}
+  {{ if eq $y 9999 }}{{ $label = "Accepted" }}{{ else if eq $y 8888 }}{{ $label = "Submitted" }}{{ end }}
+{{ else }}
+  {{ if eq $y 9999 }}{{ $label = "In Press" }}
+  {{ else if eq $y 9998 }}{{ $label = "Revise & Resubmit" }}
+  {{ else if eq $y 8888 }}{{ $label = "Under Review" }}
+  {{ else if eq $y 7777 }}{{ $label = "In Preparation" }}{{ end }}
+{{ end }}
+{{ return $label }}

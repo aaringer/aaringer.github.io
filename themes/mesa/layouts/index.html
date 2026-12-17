@@ -1,0 +1,120 @@
+{{ define "main" }}
+{{ $admin := site.GetPage "authors/admin" }}
+{{ $roles := $admin.Params.role }}
+{{ if not (reflect.IsSlice $roles) }}{{ $roles = slice $roles }}{{ end }}
+
+{{/* ── Hero: watercolor strata with name ─────────────────────────── */}}
+<section class="hero">
+  <div class="hero-art" aria-hidden="true">
+    <img src="{{ site.Params.hero_art | default "images/mesa-hero.svg" | relURL }}?v={{ now.Unix }}" alt="" width="1600" height="560">
+  </div>
+  <div class="container hero-text">
+    <h1 class="visually-hidden">{{ $admin.Title }}</h1>
+    {{ with $admin.Params.tagline }}<p class="hero-tagline">{{ . | markdownify }}</p>{{ end }}
+  </div>
+</section>
+
+{{/* ── About: bio on the left, info cards on the right ───────────── */}}
+<section class="section section-about" id="about">
+  <div class="container about-grid">
+
+    <div class="about-main" data-reveal>
+      <div class="about-bio prose">
+        {{ $admin.Content }}
+      </div>
+
+
+      {{/* Desktop: Connect sits under the bio */}}
+      {{ partial "connect-card.html" (dict "admin" $admin "class" "connect-desktop") }}
+    </div>
+
+    <aside class="about-aside">
+      <figure class="portrait" data-reveal>
+        {{ $avatar := $admin.Resources.GetMatch "avatar*" }}
+        <div class="portrait-frame">
+          {{ if $avatar }}
+          {{ $img := $avatar.Fill "640x760 smart webp q82" }}
+          <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="Photo of {{ $admin.Title }}">
+          {{ else }}
+          <div class="avatar-placeholder">{{ substr ($admin.Params.first_name | default "A") 0 1 }}{{ substr ($admin.Params.last_name | default "A") 0 1 }}</div>
+          {{ end }}
+        </div>
+        <figcaption>
+          {{ with $admin.Params.full_name }}<span class="portrait-name">{{ . }}</span>{{ end }}
+          {{ with $admin.Params.pronouns }}<span class="portrait-pronouns">{{ . }}</span>{{ end }}
+          {{ range $admin.Params.organizations }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ end }}
+        </figcaption>
+      </figure>
+
+      {{ with $admin.Params.interests }}
+      <div class="info-card card-clay">
+        <h2 class="info-card-title">Interests</h2>
+        <ul class="info-list">
+          {{ range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      </div>
+      {{ end }}
+
+      {{ with $admin.Params.education }}
+      <div class="info-card card-dusk">
+        <h2 class="info-card-title">Education</h2>
+        {{ range . }}
+        {{ $edu := . }}
+        <div class="edu-item">
+          <p class="edu-degree">{{ .area }}</p>
+          <p class="edu-institution">{{ .institution }}</p>
+          {{ with .date_start }}<p class="edu-dates">{{ dateFormat "2006" . }}{{ with $edu.date_end }} – {{ dateFormat "2006" . }}{{ else }} – present{{ end }}</p>{{ end }}
+        </div>
+        {{ end }}
+      </div>
+      {{ end }}
+
+      {{/* Tablet and phone: Connect stays under Education */}}
+      {{ partial "connect-card.html" (dict "admin" $admin "class" "connect-mobile") }}
+    </aside>
+
+  </div>
+</section>
+
+{{/* ── Featured publications ──────────────────────────────────────── */}}
+{{ $allPubs := site.Data.publications.publications }}
+{{ $featured := where $allPubs "featured" true }}
+{{ if $featured }}
+{{ partial "divider.html" }}
+<section class="section section-featured" id="featured">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Selected work</p>
+      <h2 class="section-title">Featured Research</h2>
+    </div>
+    <div class="pub-list pub-list-featured">
+      {{ range (sort $featured "year" "desc") }}
+      <article class="pub-item">
+        <div class="pub-meta">
+          <span class="pub-date">{{ (partial "pub-status.html" (dict "year" .year "kind" "pub")) | default .year }}</span>
+          <span class="pub-type pub-type-{{ .type }}">{{ if eq .type "article-journal" }}Journal Article{{ else if eq .type "paper-conference" }}Conference Paper{{ else if eq .type "thesis" }}Thesis{{ else if eq .type "preprint" }}Preprint{{ else }}{{ .type | title }}{{ end }}</span>
+        </div>
+        <h3 class="pub-title">{{ .title }}</h3>
+        {{ with .author }}<p class="pub-authors">{{ . | markdownify }}</p>{{ end }}
+        {{ with .venue }}<p class="pub-venue">{{ . | markdownify }}</p>{{ end }}
+        {{ if .tags }}
+        <div class="tag-list">
+          {{ range .tags }}<span class="tag">{{ . }}</span>{{ end }}
+        </div>
+        {{ end }}
+        <div class="pub-links">
+          {{ with .url_pdf }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">PDF</a>{{ end }}
+          {{ with .doi }}<a href="https://doi.org/{{ . }}" class="link-btn" target="_blank" rel="noopener">DOI</a>{{ end }}
+          {{ with .url_html }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">HTML</a>{{ end }}
+          {{ with .url_code }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">Code</a>{{ end }}
+          {{ with .url_poster }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">Poster</a>{{ end }}
+        </div>
+      </article>
+      {{ end }}
+    </div>
+    <p class="section-more"><a href="{{ "research/" | relURL }}" class="arrow-link">All publications &amp; presentations <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+{{ end }}
+
+{{ end }}
