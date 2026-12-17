@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{/* Values page: intro text, then a grid of value cards. Each card has its own
+     watercolor tile (images/mesa-value-1..6.svg) with an offset cream note on top (front matter `values`). */}}
+<article class="page-single values-page">
+  <div class="container">
+    <header class="page-header container-narrow values-header">
+      <h1 class="page-title">{{ .Title }}</h1>
+    </header>
+    {{ with .Content }}<div class="page-content container-narrow values-intro">{{ . }}</div>{{ end }}
+    {{ with .Params.values_lead }}<p class="values-tagline">{{ . | markdownify }}</p>{{ end }}
+
+    {{ with .Params.values }}
+    <ul class="values-grid">
+      {{ range $i, $v := . }}
+      <li class="value-card" data-reveal style="--i: {{ $i }};">
+        <div class="value-art" aria-hidden="true" style="--art: url({{ printf "images/mesa-value-%d.svg" (add (mod $i 6) 1) | relURL }}?v={{ now.Unix }});"></div>
+        <div class="value-note">
+          {{ with $v.title }}<h2 class="value-title">{{ . }}</h2>{{ end }}
+          <p class="value-text">{{ $v.text | markdownify }}</p>
+        </div>
+      </li>
+      {{ end }}
+    </ul>
+    {{ end }}
+  </div>
+</article>
+{{ end }}

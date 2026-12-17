@@ -1,0 +1,149 @@
+{{ define "main" }}
+{{/* Used by each Resources subpage (Mental Health, Grad School).
+     Content: intro text, an optional button, then expanding boxes from the
+     `groups` list in the page's front matter (see the _index.md in each Resources folder). */}}
+<section class="page-list resource-page">
+  <div class="container container-narrow">
+    <header class="list-header">
+      {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+      <h1 class="page-title">{{ .Title }}</h1>
+    </header>
+
+    {{ if or .Content .Params.button }}
+    <div class="resources-intro">
+      {{ .Content }}
+      {{ with .Params.button }}
+      <a href="{{ .url }}" class="btn btn-primary" target="_blank" rel="noopener">{{ .text }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    
+    {{ $mail := "" }}
+    {{ with site.GetPage "authors/admin" }}{{ range .Params.profiles }}{{ if eq .icon "at-symbol" }}{{ $mail = .url }}{{ end }}{{ end }}{{ end }}
+    {{/* General boxes (`groups`), then a divider, then Equity & Access boxes (`equity`) */}}
+    {{ with .Params.groups }}
+    <section class="resource-block"{{ if or $.Params.equity $.Params.groups_title }} aria-labelledby="general-title"{{ end }}>
+    <div class="resource-block-head">
+      {{ if or $.Params.equity $.Params.groups_title }}<h2 class="resource-block-title" id="general-title">{{ $.Params.groups_title | default "General Resources" }}</h2>{{ else }}<span></span>{{ end }}
+      <button type="button" class="link-reset accordion-all" id="accordion-all" aria-pressed="false">Expand all</button>
+    </div>
+    <div class="accordion" id="accordion">
+      {{ range $i, $g := . }}
+      <details class="acc-item" id="{{ $g.title | anchorize }}">
+        <summary class="acc-summary">
+          <span class="acc-title">{{ $g.title }}</span>
+          {{ with $g.items }}<span class="acc-count">{{ len . }}</span>{{ end }}
+          <span class="acc-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="acc-body">
+          {{ with $g.intro }}<div class="acc-intro">{{ . | markdownify }}</div>{{ end }}
+          {{ with $g.items }}
+          <ul class="acc-list">
+            {{ range . }}
+            <li>
+              {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}<strong>{{ .name }}</strong>{{ end }}
+              {{ with .desc }}<span class="acc-desc">{{ . | markdownify }}</span>{{ end }}
+            </li>
+            {{ end }}
+          </ul>
+          {{ end }}
+        </div>
+      </details>
+      {{ end }}
+    </div>
+    </section>
+    {{ end }}
+
+    {{ with .Params.equity }}
+    {{ if $.Params.groups }}{{ partial "divider.html" $ }}{{ end }}
+    <section class="resource-block" aria-labelledby="equity-title">
+      <h2 class="resource-block-title" id="equity-title">{{ $.Params.equity_title | default "Equity & Access" }}</h2>
+      {{ with $.Params.equity_intro }}<div class="resource-block-intro">{{ . | markdownify }}</div>{{ end }}
+      <div class="accordion equity-list">
+        {{ range . }}
+        <details class="acc-item equity-item{{ if .badge }} equity-has-badge{{ end }}" id="{{ .id | default (.title | anchorize) }}">
+          <summary class="acc-summary equity-summary">
+            {{ if eq .badge "firstgen" }}{{ partial "firstgen-badge.html" (dict "id" "fg" "link" false) }}{{ end }}
+            <span class="equity-heading">
+              <span class="acc-title">{{ .title }}</span>
+              {{ with .tagline }}<span class="equity-tagline">{{ . }}</span>{{ end }}
+            </span>
+            <span class="acc-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="acc-body equity-body">
+            {{ with .intro }}<div class="equity-intro">{{ . | markdownify }}</div>{{ end }}
+            {{ if and .ask $mail }}<a href="{{ $mail }}" class="btn btn-primary equity-ask">Ask me anything</a>{{ end }}
+            {{ with .groups }}
+            <div class="equity-groups">
+              {{ range . }}
+              <div class="equity-group">
+                <h3 class="equity-group-title">{{ .title }}</h3>
+                {{ with .intro }}<div class="acc-intro">{{ . | markdownify }}</div>{{ end }}
+                {{ with .items }}
+                <ul class="acc-list">
+                  {{ range . }}
+                  <li>
+                    {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}<strong>{{ .name }}</strong>{{ end }}
+                    {{ with .desc }}<span class="acc-desc">{{ . | markdownify }}</span>{{ end }}
+                  </li>
+                  {{ end }}
+                </ul>
+                {{ end }}
+              </div>
+              {{ end }}
+            </div>
+            {{ end }}
+          </div>
+        </details>
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+
+
+    {{ with .Params.credit }}
+    <aside class="resource-credit" aria-label="Acknowledgment">
+      <p class="resource-credit-label">Acknowledgment</p>
+      {{ . | markdownify }}
+    </aside>
+    {{ end }}
+
+    {{ with .RegularPages.ByDate.Reverse }}
+    <div class="resource-section">
+      {{ range . }}
+      <article class="blog-item">
+        <h2 class="blog-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ with .Summary }}<p class="blog-summary">{{ . }}</p>{{ end }}
+        <a href="{{ .RelPermalink }}" class="link-btn">Read more →</a>
+      </article>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</section>
+
+<script>
+  (function () {
+    var btn = document.getElementById('accordion-all');
+    if (!btn) return;
+    var items = document.querySelectorAll('#accordion details');
+    function sync() {
+      var allOpen = Array.prototype.every.call(items, function (d) { return d.open; });
+      btn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+      btn.setAttribute('aria-pressed', allOpen);
+    }
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-pressed') !== 'true';
+      items.forEach(function (d) { d.open = open; });
+      sync();
+    });
+    items.forEach(function (d) { d.addEventListener('toggle', sync); });
+    // Open the box named in the URL (e.g. /resources/mental-health/#anxiety-ocd)
+    if (location.hash) {
+      var target = document.getElementById(location.hash.slice(1));
+      if (target && target.tagName === 'DETAILS') target.open = true;
+    }
+  })();
+</script>
+{{ end }}

@@ -1,0 +1,38 @@
+{{ $admin := site.GetPage "authors/admin" }}
+<footer class="site-footer">
+  <div class="footer-lines" aria-hidden="true"></div>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-zia">{{ partial "zia.html" }}</div>
+        <div>
+          <p class="footer-name">{{ .Site.Title }}</p>
+          {{ with $admin }}
+          <p class="footer-tag">
+            {{- if reflect.IsSlice .Params.role }}{{ index .Params.role 0 }}{{ else }}{{ .Params.role }}{{ end -}}
+            {{ range .Params.organizations }} · {{ .name }}{{ end }}
+          </p>
+          {{ end }}
+        </div>
+      </div>
+      {{ with $admin.Params.profiles }}
+      <div class="social-links footer-social">
+        {{ range . }}
+        <a href="{{ .url }}" class="social-link" title="{{ .label | default (path.Base .icon | humanize) }}" aria-label="{{ .label | default (path.Base .icon | humanize) }}" target="_blank" rel="noopener noreferrer">
+          {{ partial "icon.html" .icon }}
+        </a>
+        {{ end }}
+      </div>
+      {{ end }}
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">{{ with site.Copyright }}{{ replace . "{year}" (now.Year | string) | markdownify }}{{ end }}</p>
+    </div>
+  </div>
+</footer>
+
+<a href="#top" class="to-top" id="to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>
+</a>

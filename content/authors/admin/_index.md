@@ -2,6 +2,15 @@
 # Display name
 title: Alexa Aringer
 
+# Pronouns shown under your photo (Mesa theme)
+pronouns: she/they
+
+# Degree shown after your name in the header (Mesa theme)
+degree: M.S.
+
+# Full name shown under your photo on the home page (Mesa theme)
+full_name: Alexandra (Alexa) S. Aringer, M.S.
+
 # Full name (for SEO)
 first_name: Alexandra
 last_name: Aringer
@@ -16,10 +25,14 @@ superuser: true
 # Highlight the author in author lists? (true/false)
 highlight_name: true
 
+# Short line shown under your name on the home page (Mesa theme)
+# Words between *asterisks* get the desert gradient highlight
+tagline: I study how *stress becomes biologically embedded*, and how *resilience takes root*, across development and generations.
+
 # Role/position/tagline
 role:
   - PhD Student in Clinical and Developmental Psychology
-  - NSF Graduate Research fellow
+  - NSF Graduate Research Fellow
 
 # Organizations/Affiliations to display in Biography blox
 organizations:
@@ -128,8 +141,8 @@ awards:
 
 ## About Me
 
-I am a Clinical and Developmental Psychology Ph.D. student and National Science Foundation (NSF) Graduate Research Fellow in the ORCHIDS Lab at the University of Oregon, advised by Dr. Sheila E. Crowell. My research examines how adversity and social determinants of health become biologically embedded to shape mental and physical health trajectories across development and generations. Drawing from developmental psychopathology and stress physiology, I investigate intergenerational trauma, physiological regulation, and biological processes using longitudinal and multi-method approaches. I conceptualize risk and resilience as products of dynamic developmental systems in which social conditions, biological processes, and lived experience continuously interact across time.
+Alexa is a Clinical and Developmental Psychology Ph.D. student and National Science Foundation (NSF) Graduate Research Fellow in the ORCHIDS Lab at the University of Oregon, advised by Dr. Sheila E. Crowell. Her research examines how adversity and social determinants of health become biologically embedded to shape mental and physical health trajectories across development and generations. Drawing from developmental psychopathology and stress physiology, she investigates intergenerational trauma, physiological regulation, and biological processes using longitudinal and multi-method approaches. Alexa conceptualizes risk and resilience as products of dynamic developmental systems in which social conditions, biological processes, and lived experience continuously interact across time.
 
-<br>I am a clinical scientist guided by values of equity, integration, and respect for lived experience. My work is grounded in the belief that adversity-related suffering is not biologically predetermined nor reflective of individual failure, but emerges from developmental, intergenerational, and systemic processes. By identifying modifiable mechanisms across levels of analysis, I aim to inform equitable prevention and early intervention strategies that interrupt intergenerational pathways of harm.
+<br>Alexa is a clinical scientist guided by values of equity, integration, and respect for lived experience. Her work is grounded in the belief that adversity-related suffering is not biologically predetermined nor reflective of individual failure, but emerges from developmental, intergenerational, and systemic processes. By identifying modifiable mechanisms across levels of analysis, she aims to inform equitable prevention and early intervention strategies that interrupt intergenerational pathways of harm.
 
-<br>Before beginning my doctoral training, I worked as a Research Coordinator and Lab Manager at Claremont McKenna College and UC Riverside. I earned my B.S. in Psychology from UC Riverside, graduating magna cum laude and Phi Beta Kappa. Outside of research, I enjoy spending time with my partner and pets, reading, and recharging through tea and creative projects.
+<br>Before beginning her doctoral training, Alexa worked as a Research Coordinator and Lab Manager at Claremont McKenna College and UC Riverside. She earned her B.S. in Psychology from UC Riverside, graduating magna cum laude and Phi Beta Kappa. Outside of research, Alexa enjoys spending time with her partner and pets, reading, and recharging through tea and creative projects.

@@ -1,0 +1,38 @@
+{{/* One publication or presentation.
+     Call with (dict "p" $entry "compact" true/false). */}}
+{{ $p := .p }}
+{{ $first := hasPrefix (trim $p.author " ") "**Aringer" }}
+{{/* Symposium talks: type starts with "symposium", or the venue starts with "In <Chair>..." */}}
+{{ $symp := or (hasPrefix $p.type "symposium") (hasPrefix (trim (replace $p.venue "*" "") " ") "In ") }}
+{{ $search := lower (replace (printf "%s %s %s %s" $p.title $p.author $p.venue (delimit ($p.tags | default slice) " ")) "*" "") }}
+<article class="pub-item{{ if .compact }} pub-compact{{ end }}" data-type="{{ $p.type }}" data-first="{{ if $first }}1{{ else }}0{{ end }}" data-symposium="{{ if $symp }}1{{ else }}0{{ end }}" data-search="{{ $search }}">
+  <div class="pub-content-row">
+    <div class="pub-main-content">
+      <div class="pub-meta">
+        <span class="pub-type pub-type-{{ $p.type }}">{{ partial "pub-type-label.html" $p.type }}</span>
+        {{ if and $symp (not (hasPrefix $p.type "symposium")) }}<span class="pub-type pub-type-symposium">Symposium</span>{{ end }}
+        {{ if $first }}<span class="pub-first">First author</span>{{ end }}
+      </div>
+      <h3 class="pub-title">{{ $p.title }}</h3>
+      {{ with $p.author }}<p class="pub-authors">{{ . | markdownify }}</p>{{ end }}
+      {{ with $p.venue }}<p class="pub-venue">{{ . | markdownify }}</p>{{ end }}
+      {{ if and $p.tags (not .compact) }}
+      <div class="tag-list">{{ range $p.tags }}<span class="tag">{{ . }}</span>{{ end }}</div>
+      {{ end }}
+      <div class="pub-links">
+        {{- with $p.url_pdf }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">PDF</a>{{ end -}}
+        {{- with $p.doi }}<a href="https://doi.org/{{ . }}" class="link-btn" target="_blank" rel="noopener">DOI</a>{{ end -}}
+        {{- with $p.url_html }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">HTML</a>{{ end -}}
+        {{- with $p.url_bib }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">BIB</a>{{ end -}}
+        {{- with $p.url_code }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">Code</a>{{ end -}}
+        {{- with $p.url_dataset }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">Data</a>{{ end -}}
+        {{- with $p.url_poster }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">Poster</a>{{ end -}}
+        {{- with $p.url_slides }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">Slides</a>{{ end -}}
+        {{- with $p.url_video }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">Video</a>{{ end -}}
+      </div>
+    </div>
+    {{ with $p.image }}
+    <div class="pub-image-preview"><img src="{{ . }}" alt="Figure preview" loading="lazy"></div>
+    {{ end }}
+  </div>
+</article>

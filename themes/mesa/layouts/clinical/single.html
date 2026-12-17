@@ -1,0 +1,90 @@
+{{ define "main" }}
+<section class="clinical-page">
+  <div class="container clinical-layout">
+
+    <div class="clinical-main">
+      <header class="list-header">
+        <h1 class="page-title">{{ .Title }}</h1>
+      </header>
+
+      {{ with .Params.intro }}<div class="clinical-intro" data-reveal>{{ . | markdownify }}</div>{{ end }}
+
+      {{ with .Params.credentials }}
+      <section class="clinical-block" data-reveal>
+        <h2 class="clinical-heading">Credentials</h2>
+        <div class="cred-grid">
+          {{ range . }}
+          <div class="cred-card{{ if .highlight }} cred-highlight{{ end }}">
+            <p class="cred-status">{{ .status }}</p>
+            <p class="cred-name">{{ .name }}</p>
+            {{ with .detail }}<p class="cred-detail">{{ . }}</p>{{ end }}
+          </div>
+          {{ end }}
+        </div>
+      </section>
+      {{ end }}
+
+      {{ with .Params.approach }}
+      <section class="clinical-block" data-reveal>
+        <h2 class="clinical-heading">Approach</h2>
+        <div class="tag-list approach-list">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</div>
+      </section>
+      {{ end }}
+
+      {{ with .Params.experience }}
+      <section class="clinical-block">
+        <h2 class="clinical-heading">Experience</h2>
+        <div class="timeline">
+          {{ range . }}
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <h3 class="timeline-title">{{ .role }}</h3>
+            <p class="timeline-org">{{ .org }}</p>
+            <p class="timeline-dates">{{ .dates }}</p>
+            {{ with .summary }}<p class="timeline-summary">{{ . }}</p>{{ end }}
+          </div>
+          {{ end }}
+        </div>
+      </section>
+      {{ end }}
+
+      {{ with .Params.assessment }}
+      <section class="clinical-block">
+        <h2 class="clinical-heading">Assessment Training</h2>
+        <div class="assess-grid">
+          {{ range . }}
+          <div class="clinical-col assess-card">
+            <h3 class="assess-title">{{ .heading }}</h3>
+            <ul class="clinical-col-body">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+          </div>
+          {{ end }}
+        </div>
+      </section>
+      {{ end }}
+
+      {{ with .Params.training }}
+      <section class="clinical-block" data-reveal>
+        <h2 class="clinical-heading">Selected Training</h2>
+        <ul class="training-list">
+          {{ range . }}
+          <li><span class="training-year">{{ .year }}</span><span><strong>{{ .name }}</strong>{{ with .org }}<br><span class="training-org">{{ . }}</span>{{ end }}</span></li>
+          {{ end }}
+        </ul>
+      </section>
+      {{ end }}
+    </div>
+
+    <aside class="clinical-aside">
+      <figure class="clinical-panel">
+        <div class="clinical-panel-frame">
+          <img src="{{ .Params.photo | default "images/mesa-canyon.svg" | relURL }}" alt="{{ .Params.photo_alt }}" width="1050" height="1400" loading="lazy">
+        </div>
+        {{ with .Params.photo_credit }}
+        <figcaption class="photo-credit">Photo: {{ with $.Params.photo_credit_url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $.Params.photo_credit }}</a>{{ else }}{{ . }}{{ end }}</figcaption>
+        {{ end }}
+      </figure>
+    </aside>
+
+  </div>
+</section>
+{{ end }}
