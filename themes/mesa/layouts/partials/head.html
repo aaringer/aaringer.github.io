@@ -1,13 +1,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+{{- $tab := .Site.Params.tab_title | default .Site.Title -}}
+{{- $pageTitle := cond .IsHome $tab (printf "%s | %s" .Title $tab) -}}
+<title>{{ $pageTitle }}</title>
 {{ with .Description }}<meta name="description" content="{{ . }}">{{ else }}{{ with .Site.Params.marketing.seo.description }}<meta name="description" content="{{ . }}">{{ end }}{{ end }}
 <meta name="theme-color" content="#F6EEE3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ "css/mesa.css" | relURL }}?v={{ now.Unix }}">
-<link rel="icon" type="image/svg+xml" href="{{ "images/mesa-zia-favicon.svg" | relURL }}">
+<link rel="icon" type="image/svg+xml" href="{{ "images/mesa-a-favicon.svg" | relURL }}?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "images/mesa-a-icon-32.png" | relURL }}?v=3">
+<link rel="apple-touch-icon" href="{{ "images/mesa-a-icon-180.png" | relURL }}?v=3">
+{{- /* Link previews (iMessage, Slack, LinkedIn…): a watercolor snapshot, not a photo */}}
+{{- $desc := .Description | default .Site.Params.marketing.seo.description }}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ $tab }}">
+<meta property="og:title" content="{{ $pageTitle }}">
+{{ with $desc }}<meta property="og:description" content="{{ . }}">{{ end }}
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ .Site.Params.share_image | default "images/mesa-share.png" | absURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A flowing desert watercolor in peach, turquoise and plum">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ .Site.Params.share_image | default "images/mesa-share.png" | absURL }}">
 {{ if .Site.Params.marketing.analytics.google_analytics -}}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ .Site.Params.marketing.analytics.google_analytics }}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ .Site.Params.marketing.analytics.google_analytics }}');</script>
