@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hugo-mesa",
+      "runtimeExecutable": "/Users/aaringer/Documents/Documents - ✨ Alexa’s M3 MacBook Pro ✨/GitHub/aaringer.github.io/.tools/hugo/hugo",
+      "runtimeArgs": [
+        "server",
+        "--theme",
+        "mesa",
+        "--port",
+        "1313",
+        "--disableFastRender",
+        "--buildDrafts"
+      ],
+      "port": 1313
+    }
+  ]
+}
