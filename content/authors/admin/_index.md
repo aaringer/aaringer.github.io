@@ -5,6 +5,10 @@ title: Alexa Aringer
 # Pronouns shown under your photo (Mesa theme)
 pronouns: she/they
 
+# Which part of your photo (avatar.jpeg) sits in the middle of the arch: across, then down.
+# A bigger first number shows more of the photo's right side, which moves you left.
+photo_position: 62% 50%
+
 # Degree shown after your name in the header (Mesa theme)
 degree: M.S.
 

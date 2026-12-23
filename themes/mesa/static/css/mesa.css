@@ -562,6 +562,8 @@ hr {
 /* Portrait in an adobe arch, with a desert ring on hover */
 .portrait { margin: 0; }
 .portrait-frame {
+  max-width: 240px;   /* photo size on desktop; smaller sizes for tablet and phone are in section 17 */
+  margin: 0 auto;
   padding: 7px;
   border-radius: var(--arch);
   background: var(--sand-50);
@@ -1980,7 +1982,8 @@ html { scrollbar-color: var(--mauve) var(--sand-100); }
     gap: 1.4rem;
   }
   .about-aside { display: contents; }
-  .portrait { order: -1; grid-column: 1 / -1; width: 100%; max-width: 320px; justify-self: center; }
+  .portrait { order: -1; grid-column: 1 / -1; justify-self: center; }
+  .portrait-frame { max-width: 220px; }
   .about-main { grid-column: 1 / -1; margin-bottom: 1.2rem; }
   .connect-desktop { display: none; }
   .connect-mobile { display: block; grid-column: 1 / -1; }
@@ -2089,7 +2092,7 @@ html { scrollbar-color: var(--mauve) var(--sand-100); }
   .footer-bottom { padding-top: 0.8rem; }
   .footer-copy { font-size: 0.7rem; }
   /* smaller photos */
-  .portrait { max-width: 230px; }
+  .portrait-frame { max-width: 180px; }
   .clinical-aside { max-width: 220px; }
   .pub-content-row { flex-direction: column; }
   .pub-image-preview { width: 100%; max-width: 320px; }
