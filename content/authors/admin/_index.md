@@ -87,62 +87,60 @@ education:
       Graduated summa cum laude.
       Honors thesis mentored by Dr. Jimmy Calanchini.
 
-work:
-  - position: Graduate Research Assistant
-    company_name: University of Oregon
-    company_url: ''
-    company_logo: ''
-    date_start: 2021-09-01
-    date_end: ''
-    summary: |
-      Responsibilities include:
-      - Designing and conducting psychological research studies
-      - Collecting and analyzing behavioral and survey data
-      - Presenting findings at conferences
-      - Mentoring undergraduate research assistants
-  - position: Research Intern
-    company_name: Research Institute or Hospital
-    company_url: ''
-    company_logo: ''
-    date_start: 2020-06-01
-    date_end: 2020-08-31
-    summary: |
-      - Assisted with longitudinal health behavior study
-      - Conducted participant interviews and assessments
-      - Analyzed data using SPSS and R
-
-# Skills
-# Add your own SVG icons to `assets/media/icons/`
-skills:
-  - name: Research Skills
-    items:
-      - name: R
-        description: 'Statistical analysis and data visualization'
-        percent: 85
-        icon: chart-bar
-      - name: SPSS
-        description: 'Statistical software'
-        percent: 75
-        icon: circle-stack
-      - name: Experimental Design
-        description: 'Study design and methodology'
-        percent: 90
-        icon: code-bracket
-
-# Awards
-awards:
-  - title: Graduate Research Fellowship
-    url: https://www.nsfgrfp.org/
-    date: '2025-01-01'
-    awarder: National Science Foundation
-    summary: |
-      Competitive fellowship supporting graduate research.
+# work:
+#   - position: Graduate Research Assistant
+#     company_name: University of Oregon
+#     company_url: ''
+#     company_logo: ''
+#     date_start: 2021-09-01
+#     date_end: ''
+#     summary: |
+#       Responsibilities include:
+#       - Designing and conducting psychological research studies
+#       - Collecting and analyzing behavioral and survey data
+#       - Presenting findings at conferences
+#       - Mentoring undergraduate research assistants
+#   - position: Research Intern
+#     company_name: Research Institute or Hospital
+#     company_url: ''
+#     company_logo: ''
+#     date_start: 2020-06-01
+#     date_end: 2020-08-31
+#     summary: |
+#       - Assisted with longitudinal health behavior study
+#       - Conducted participant interviews and assessments
+#       - Analyzed data using SPSS and R
+# 
+# # Skills
+# # Add your own SVG icons to `assets/media/icons/`
+# skills:
+#   - name: Research Skills
+#     items:
+#       - name: R
+#         description: 'Statistical analysis and data visualization'
+#         percent: 85
+#         icon: chart-bar
+#       - name: SPSS
+#         description: 'Statistical software'
+#         percent: 75
+#         icon: circle-stack
+#       - name: Experimental Design
+#         description: 'Study design and methodology'
+#         percent: 90
+#         icon: code-bracket
+# 
+# # Awards
+# awards:
+#   - title: Graduate Research Fellowship
+#     url: https://www.nsfgrfp.org/
+#     date: '2025-01-01'
+#     awarder: National Science Foundation
+#     summary: |
+#       Competitive fellowship supporting graduate research.
 ---
 
 ## About Me
 
 Alexa is a Clinical and Developmental Psychology Ph.D. student and National Science Foundation (NSF) Graduate Research Fellow in the ORCHIDS Lab at the University of Oregon, advised by Dr. Sheila E. Crowell. Her research examines how adversity and social determinants of health become biologically embedded to shape mental and physical health trajectories across development and generations. Drawing from developmental psychopathology and stress physiology, she investigates intergenerational trauma, physiological regulation, and biological processes using longitudinal and multi-method approaches. Alexa conceptualizes risk and resilience as products of dynamic developmental systems in which social conditions, biological processes, and lived experience continuously interact across time.
-
-<br>Alexa is a clinical scientist guided by values of equity, integration, and respect for lived experience. Her work is grounded in the belief that adversity-related suffering is not biologically predetermined nor reflective of individual failure, but emerges from developmental, intergenerational, and systemic processes. By identifying modifiable mechanisms across levels of analysis, she aims to inform equitable prevention and early intervention strategies that interrupt intergenerational pathways of harm.
 
 <br>Before beginning her doctoral training, Alexa worked as a Research Coordinator and Lab Manager at Claremont McKenna College and UC Riverside. She earned her B.S. in Psychology from UC Riverside, graduating magna cum laude and Phi Beta Kappa. Outside of research, Alexa enjoys spending time with her partner and pets, reading, and recharging through tea and creative projects.

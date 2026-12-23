@@ -175,4 +175,4 @@ groups:
     intro: Add your favorite guides for CVs, personal statements, and interview prep here.
 ---
 
-Thinking about graduate school, or looking for a research job first? I am committed to demystifying barriers in the psychology graduate school admissions process. Below are the resources I used during my own application journey, plus guidance on post-bacc research positions. Further down, [**Equity & Access**](#equity-title) names barriers that first-generation, BIPOC, low-income, international, undocumented, LGBTQ+, and disabled applicants often face, with tips and programs to help.
+Applying to psychology graduate programs comes with a lot of unwritten rules. This page collects the resources that helped me through my own applications, along with advice on post-bacc research jobs, for anyone considering grad school or research positions. The [**Equity & Access**](#equity-title) section gathers support for first-generation, BIPOC, low-income, international, undocumented, LGBTQ+, and disabled applicants.

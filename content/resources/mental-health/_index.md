@@ -184,4 +184,4 @@ groups:
         desc: Prevention resources for schools and educators.
 ---
 
-A curated list of mental health resources for graduate students, early-career researchers, and anyone who needs support. Select a topic to see resources.
+Trusted mental health resources for anyone looking for support, information, or care. Choose a topic below to get started.

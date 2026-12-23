@@ -166,4 +166,4 @@ groups:
     intro: Grad school is hard. See my [Mental Health Resources](/resources/mental-health/) page for crisis lines, therapist directories, and self-help tools.
 ---
 
-Resources for current graduate students: funding, research tools, professional development, and taking care of yourself along the way. Further down, [**Equity & Access**](#equity-title) names barriers that first-generation, BIPOC, low-income, international, undocumented, LGBTQ+, and disabled students and student parents often face during grad school, with tips and communities that can help.
+Grad school comes with its own set of unwritten rules. This page collects resources for current graduate students, covering funding, research and writing tools, professional development, and wellbeing. The [**Equity & Access**](#equity-title) section gathers support for first-generation, BIPOC, low-income, international, undocumented, LGBTQ+, and disabled students, as well as student parents and caregivers.
