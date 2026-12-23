@@ -17,7 +17,7 @@ values:
   - title: Humility
     text: treats knowledge as collective and unfinished, and revises my assumptions when participants, clients, and colleagues show me something new
   - title: Collective Resilience
-    text: holds persistence and rest together, drawing on community to sustain both the push forward and the pause to recover
+    text: holds persistence and rest together, drawing on community to sustain both the push forward and the pause to rest and/or recover
   - title: Access
     text: shares the unspoken norms of grad school and research openly, so first-generation and underrepresented students don't have to figure them out alone
 ---
