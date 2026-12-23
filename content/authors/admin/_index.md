@@ -28,6 +28,9 @@ highlight_name: true
 # Short line shown under your name on the home page (Mesa theme)
 # Words between *asterisks* get the desert gradient highlight
 tagline: I study how *stress becomes biologically embedded*, and how *resilience takes root*, across development and generations.
+I study how *social drivers get under the skin* during pregnancy and early life, and what helps *resilience take root* across generations.
+
+
 
 # Role/position/tagline
 role:
@@ -64,12 +67,16 @@ profiles:
 
 
 interests:
-  - Multilevel Developmental Psychopathology
+
+  - Multilevel Social Drivers of Health & Equity
   - Biological Embedding of Stress
-  - Risk & Resilience
-  - Biopsychosocial Determinants of Health  
-  - Emotion Dysregulation
-  - Mixed Methods
+  - Intergenerational Transmission of Emotion Dysregulation
+  - Perinatal & Developmental Health
+  - Strengths, Resilience & Community Healing
+  - Multi-Method & Mixed-Methods Research
+  - Biopsychosocial, Socioecological & Developmental Psychopathology Frameworks
+
+
 
 education:
   - area: PhD, Clinical & Developmental Psychology
@@ -141,6 +148,10 @@ education:
 
 ## About Me
 
-Alexa is a Clinical and Developmental Psychology Ph.D. student and National Science Foundation (NSF) Graduate Research Fellow in the ORCHIDS Lab at the University of Oregon, advised by Dr. Sheila E. Crowell. Her research examines how adversity and social determinants of health become biologically embedded to shape mental and physical health trajectories across development and generations. Drawing from developmental psychopathology and stress physiology, she investigates intergenerational trauma, physiological regulation, and biological processes using longitudinal and multi-method approaches. Alexa conceptualizes risk and resilience as products of dynamic developmental systems in which social conditions, biological processes, and lived experience continuously interact across time.
+Alexa Aringer, M.S., is a Clinical and Developmental Psychology Ph.D. student and NSF Graduate Research Fellow in the ORCHIDS Lab at the University of Oregon, advised by Dr. Sheila E. Crowell.
 
-<br>Before beginning her doctoral training, Alexa worked as a Research Coordinator and Lab Manager at Claremont McKenna College and UC Riverside. She earned her B.S. in Psychology from UC Riverside, graduating magna cum laude and Phi Beta Kappa. Outside of research, Alexa enjoys spending time with her partner and pets, reading, and recharging through tea and creative projects.
+<br>Health inequities often take root before birth. Stress shaped by poverty, discrimination, and other social conditions can become biologically embedded during pregnancy and early childhood, influencing mental and physical health across generations. Alexa's research examines how these social drivers shape perinatal and early developmental health, and how family and community strengths can buffer their effects. Using longitudinal, multi-method designs, she studies biobehavioral pathways, including hair cortisol, inflammation, DNA methylation, and sleep, to identify points where intervention can interrupt the intergenerational transmission of emotion dysregulation. Her work has been supported by the National Science Foundation, and her first-author research on prenatal stress and newborn outcomes has been presented at national conferences.
+
+<br>Her clinical roots are in community mental health in Southern California, where she worked as a peer support specialist on an interdisciplinary care team serving youth and families. She is now completing clinical training at the UO Psychology Clinic. Across research and practice, her goal is to address health inequities at the individual, family, and community levels from a strengths-based perspective: partnering with families, centering community knowledge, and connecting academic medicine, behavioral health, and community systems so that families face fewer barriers to care.
+
+<br>Alexa is committed to opening doors in academia for first-generation and underrepresented students. She mentors undergraduate researchers, serves as Co-Communications Chair of Community for Minorities in STEM at UO, and creates open resources to help students navigate the hidden curriculum of graduate school. Before graduate school, she was Lab Manager and Site Project Coordinator with Dr. Stacey N. Doan at the Berger Institute, Claremont McKenna College. There, she coordinated the biological health assessment arm of Project STRIVE, an NIMH-funded R37 multisite prevention trial with Black, Latinx, and Asian American high school students, led by Dr. Anna S. Lau with Drs. Stacey N. Doan, Joey Fung, and Farzana S. Adjah. At UC Riverside, she was a Research Coordinator with Dr. Tuppett M. Yates. She began at Riverside City College and earned her B.S. in Psychology, magna cum laude and Phi Beta Kappa, from UC Riverside.
