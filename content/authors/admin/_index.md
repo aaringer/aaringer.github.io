@@ -27,8 +27,10 @@ highlight_name: true
 
 # Short line shown under your name on the home page (Mesa theme)
 # Words between *asterisks* get the desert gradient highlight
-tagline: I study how *stress becomes biologically embedded*, and how *resilience takes root*, across development and generations.
-I study how *social drivers get under the skin* during pregnancy and early life, and what helps *resilience take root* across generations.
+tagline: I study how *social drivers become biologically embedded* during pregnancy and early life, and what helps *resilience take root* across generations.
+
+#I study how *stress becomes biologically embedded*, and how *resilience takes root*, across development and generations.
+#I study how *social drivers get under the skin* during pregnancy and early life, and what helps *resilience take root* across generations.
 
 
 
@@ -69,7 +71,7 @@ profiles:
 interests:
 
   - Multilevel Social Drivers of Health & Equity
-  - Biological Embedding of Stress
+  - Biological Embedding of Stress & Trauma
   - Intergenerational Transmission of Emotion Dysregulation
   - Perinatal & Developmental Health
   - Strengths, Resilience & Community Healing
@@ -91,7 +93,7 @@ education:
     date_start: 2018-09-01
     date_end: 2020-05-31
     summary: |
-      Graduated summa cum laude.
+      Graduated magna cum laude.
       Honors thesis mentored by Dr. Jimmy Calanchini.
 
 # work:
