@@ -472,11 +472,9 @@ hr {
 .hero-tagline em + em, .hero-tagline p em:last-of-type {
   background-image: linear-gradient(90deg, var(--turq-deep), var(--plum));
 }
-/* Desktop: the tagline runs edge to edge on a single line.
-   The text is about 50.6em wide, so 1.9vw fills ~96% of the window. */
+/* Desktop: larger type that wraps into balanced lines, whatever the length */
 @media (min-width: 900px) {
-  .hero-text { max-width: none; padding: 0 1.5vw; }
-  .hero-tagline { white-space: nowrap; font-size: min(1.9vw, 2.3rem); }
+  .hero-tagline { max-width: 38em; font-size: clamp(1.5rem, 2.1vw, 1.8rem); }
 }
 /* the little strata bar under the tagline */
 .hero-tagline::after {

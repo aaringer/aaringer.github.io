@@ -150,7 +150,7 @@ education:
 
 ## About Me
 
-Alexa Aringer, M.S., is a Clinical and Developmental Psychology Ph.D. student and NSF Graduate Research Fellow in the ORCHIDS Lab at the University of Oregon, advised by Dr. Sheila E. Crowell.
+Alexa Aringer is a Clinical and Developmental Psychology Ph.D. student and NSF Graduate Research Fellow in the ORCHIDS Lab at the University of Oregon, advised by Dr. Sheila E. Crowell.
 
 <br>Health inequities often take root before birth. Stress shaped by poverty, discrimination, and other social conditions can become biologically embedded during pregnancy and early childhood, influencing mental and physical health across generations. Alexa's research examines how these social drivers shape perinatal and early developmental health, and how family and community strengths can buffer their effects. Using longitudinal, multi-method designs, she studies biobehavioral pathways, including hair cortisol, inflammation, DNA methylation, and sleep, to identify points where intervention can interrupt the intergenerational transmission of emotion dysregulation. Her work has been supported by the National Science Foundation, and her first-author research on prenatal stress and newborn outcomes has been presented at national conferences.
 
