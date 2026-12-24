@@ -2056,8 +2056,9 @@ html { scrollbar-color: var(--mauve) var(--sand-100); }
   .nav-menu { gap: 0.9rem; }
   .nav-menu a, .nav-sub-toggle { font-size: 0.72rem; letter-spacing: 0.12em; }
   /* Research stats: always one row */
-  .research-stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.5rem; }
-  .research-stats > div { min-width: 0; padding: 0.65rem 0.75rem 0.7rem; }
+  .research-stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; grid-template-rows: repeat(3, auto); gap: 0 0.5rem; }
+  /* labels, numbers and notes line up across the boxes */
+  .research-stats > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; min-width: 0; padding: 0.65rem 0.75rem 0.7rem; }
   .research-stats dt { font-size: 0.6rem; letter-spacing: 0.1em; }
   .research-stats dd { font-size: 1.6rem; }
   .stat-note { font-size: 0.66rem; line-height: 1.3; }
@@ -2093,6 +2094,17 @@ html { scrollbar-color: var(--mauve) var(--sand-100); }
   .clinical-aside { position: static; order: -1; width: 100%; max-width: 300px; margin: 0 auto; }
 }
 
+/* Research stats on phones: still one row; each box is at least as wide as its longest word */
+@media (max-width: 600px) {
+  .research-stats { grid-auto-columns: minmax(min-content, 1fr); column-gap: 0.35rem; }
+  .research-stats > div { padding: 0.55rem 0.45rem 0.6rem; }
+  .research-stats dt { font-size: 0.68rem; line-height: 1.2; letter-spacing: 0; text-transform: none; }
+  .research-stats dd { font-size: 1.45rem; }
+}
+@media (max-width: 350px) {
+  .research-stats { column-gap: 0.25rem; }
+  .research-stats > div { padding-inline: 0.3rem; }
+}
 @media (max-width: 760px) {
   :root { --header-h: 76px; }
   .brand-zia { width: 24px; height: 24px; }
@@ -2334,6 +2346,8 @@ html { scrollbar-color: var(--mauve) var(--sand-100); }
   margin-top: 0.7rem;
   background: var(--strata);
 }
+/* keep the bar clear of a sentence right below the heading */
+.pub-group-title + p { margin-top: 0.9rem; }
 .hero-tagline::after, .page-title::after, .values-tagline::after, .section-title::after, .clinical-heading::after, .pub-group-title::after, .resource-block-title::after {
   height: 7px;
   border-radius: 0;
