@@ -4,9 +4,9 @@ env:
   WC_HUGO_VERSION: '0.136.5'
 
 on:
-  # Trigger the workflow on pushes to the default branch
+  # Only the website branch publishes the live site (main holds the old version)
   push:
-    branches: ["claude/dark-academia-website-8RYDv", "main", "master"]
+    branches: ["claude/dark-academia-website-8RYDv"]
   # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
 
