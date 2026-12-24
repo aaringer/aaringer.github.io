@@ -15,9 +15,8 @@ equity_intro: Admissions reward resources and insider knowledge that are not eve
 equity:
   - title: First-Generation Students
     badge: firstgen
-    ask: true
     intro: |
-      As a first-generation student myself, I know the application process rewards a **hidden curriculum**: unwritten rules about emailing faculty, finding research experience, and paying for applications. Knowing these rules reflects access, not ability. They are social drivers of learning, and naming them is the first step to removing them. If you are the first in your family to go to college or apply to grad school, **ask me anything**.
+      As a first-generation student myself, I know the application process rewards a **hidden curriculum**: unwritten rules about emailing faculty, finding research experience, and paying for applications. Knowing these rules reflects access, not ability. They are social drivers of learning, and naming them is the first step to removing them.
     groups:
       - title: Naming the Hidden Curriculum
         items:
@@ -30,7 +29,7 @@ equity:
       - title: Programs & Communities
         items:
           - name: McNair Scholars Program
-            url: https://mcnairscholars.com
+            url: https://www.ed.gov/grants-and-programs/grants-higher-education/federal-trio-programs/ronald-e-mcnair-postbaccalaureate-achievement-program-84217a
             desc: Federally funded research preparation for first-generation and low-income undergraduates headed to Ph.D. programs.
           - name: I'm First
             url: https://imfirst.org
@@ -57,9 +56,6 @@ equity:
           - name: ABRCMS
             url: https://www.abrcms.org
             desc: Conference for undergraduates from underrepresented groups to present research and meet graduate programs.
-          - name: Ford Foundation Fellowships
-            url: https://sites.nationalacademies.org/PGA/FordFellowships/index.htm
-            desc: Predoctoral fellowships supporting diversity in academia.
       - title: Professional Associations
         items:
           - name: Association of Black Psychologists
@@ -80,13 +76,13 @@ equity:
           - name: Ask every program for a fee waiver
             desc: Many programs waive application fees for financial need, McNair Scholars, or participants in diversity programs. Email the graduate coordinator if the policy is unclear.
           - name: Check whether the GRE is required
-            desc: Many psychology programs no longer require it. If a program does, ETS offers a [GRE Fee Reduction Program](https://www.ets.org/gre/test-takers/general-test/register/fees/fee-reduction.html).
+            desc: Many psychology programs no longer require it. If a program does, ETS offers a [GRE Fee Reduction Program](https://www.ets.org/gre/score-users/reducing-barriers/fee-reductions.html).
           - name: Ask about interview travel
             desc: Many programs offer virtual interviews or reimburse travel. It is okay to ask.
       - title: Programs
         items:
           - name: McNair Scholars Program
-            url: https://mcnairscholars.com
+            url: https://www.ed.gov/grants-and-programs/grants-higher-education/federal-trio-programs/ronald-e-mcnair-postbaccalaureate-achievement-program-84217a
             desc: Research preparation and often application support for low-income and first-gen students.
           - name: Federal Student Aid
             url: https://studentaid.gov
@@ -115,6 +111,8 @@ equity:
             desc: Guides on graduate school, funding, and careers for undocumented students.
 
   - title: LGBTQ+ Students
+    intro: |
+      LGBTQ+ applicants often weigh whether to be out in their materials and interviews, and research campus climate, health coverage, and state laws that other applicants may never have to consider. What you share is up to you, and it is okay to ask programs how they support LGBTQ+ students.
     groups:
       - title: Communities
         items:
@@ -126,7 +124,8 @@ equity:
             desc: Society for the Psychology of Sexual Orientation and Gender Diversity, with student awards and mentorship.
 
   - title: Students with Disabilities
-    intro: Disability is a dimension of diversity, and you have a right to accommodations throughout the application process.
+    intro: |
+      Disability is a dimension of diversity, and you have a right to accommodations throughout the application process. Timed tests, long interview days, and inaccessible websites or campuses create barriers that have nothing to do with ability. Whether to disclose a disability is up to you.
     groups:
       - title: Tips
         items:
@@ -169,9 +168,6 @@ groups:
       - name: NSF Graduate Research Fellowship Program
         url: https://www.nsfgrfp.org
         desc: Apply as a senior or in your first years of grad school. Eligibility, deadlines, and guidance.
-      - name: Ford Foundation Fellowships
-        url: https://sites.nationalacademies.org/PGA/FordFellowships/index.htm
-        desc: Predoctoral fellowships supporting diversity in academia.
 
   - title: Applications & Interviews
     intro: Add your favorite guides for CVs, personal statements, and interview prep here.

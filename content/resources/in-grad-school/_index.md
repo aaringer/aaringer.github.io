@@ -15,9 +15,8 @@ equity_intro: Getting in is not the end of structural barriers. These sections n
 equity:
   - title: First-Generation Students
     badge: firstgen
-    ask: true
     intro: |
-      Getting in is not the end of the hidden curriculum. Grad school has its own unwritten rules about funding, mentorship, networking, and professional norms that continuing-generation students often learn at the dinner table. These gaps are social drivers of learning, not personal shortcomings. As a first-generation graduate student, I am happy to share what I have learned: **ask me anything**.
+      Getting in is not the end of the hidden curriculum. Grad school has its own unwritten rules about funding, mentorship, networking, and professional norms that continuing-generation students often learn at the dinner table. These gaps are social drivers of learning, not personal shortcomings.
     groups:
       - title: Naming the Hidden Curriculum
         items:
@@ -51,9 +50,6 @@ equity:
           - name: APA Minority Fellowship Program
             url: https://www.apa.org/about/awards/mfp
             desc: Funding, training, and mentorship for doctoral students committed to serving communities of color.
-          - name: Ford Foundation Fellowships
-            url: https://sites.nationalacademies.org/PGA/FordFellowships/index.htm
-            desc: Predoctoral and dissertation fellowships supporting diversity in academia.
       - title: Professional Associations
         items:
           - name: SACNAS
@@ -81,6 +77,8 @@ equity:
             desc: Check for a campus food pantry, and see whether you qualify for [SNAP as a student](https://www.fns.usda.gov/snap/students).
 
   - title: International, Undocumented & DACA Students
+    intro: |
+      International, undocumented, and DACA students often manage visa or work authorization rules, limits on fellowships and outside jobs, and shifting immigration policy on top of their training. Many do this far from family, and programs do not always know the rules that affect them.
     groups:
       - title: Tips
         items:
@@ -101,6 +99,8 @@ equity:
             desc: Guides on funding, employment, and careers for undocumented students.
 
   - title: LGBTQ+ Students
+    intro: |
+      LGBTQ+ students often weigh whether and when to be out to advisors, colleagues, and clients. Campus climate, health coverage, and legal protections also vary widely by program and state. Affirming mentors and community, inside or outside your program, can make a real difference.
     groups:
       - title: Communities
         items:
@@ -112,6 +112,8 @@ equity:
             desc: Society for the Psychology of Sexual Orientation and Gender Diversity.
 
   - title: Students with Disabilities
+    intro: |
+      Graduate training is often built around long hours, rigid timelines, and unspoken expectations about productivity. Disabled students, including those with chronic illness, mental health conditions, or neurodivergence, spend extra time arranging access and deciding whether to disclose. These barriers come from how programs are designed, not from a lack of ability.
     groups:
       - title: Tips
         items:
@@ -122,13 +124,6 @@ equity:
           - name: DREAM
             url: https://www.dreamcollegedisability.org
             desc: Disability Rights, Education, Activism, and Mentoring, by and for disabled students.
-
-  - title: Student Parents & Caregivers
-    groups:
-      - title: Tips
-        items:
-          - name: Ask about family policies early
-            desc: Look up your university's parental leave, childcare subsidies, lactation spaces, and options to extend funding or timelines.
 
 groups_title: General Resources
 # Each group is an expanding box. Add, remove or reorder freely.
@@ -163,9 +158,6 @@ groups:
       - name: Society for Research in Child Development
         url: https://www.srcd.org
         desc: Conferences, student awards, and policy fellowships in developmental science.
-
-  - title: Wellbeing
-    intro: Grad school is hard. See my [Mental Health Resources](/resources/mental-health/) page for crisis lines, therapist directories, and self-help tools.
 ---
 
-Grad school comes with its own set of unwritten rules. This page collects resources for current graduate students, covering funding, research and writing tools, professional development, and wellbeing. The [**Equity & Access**](#equity-title) section gathers support for first-generation, BIPOC, low-income, international, undocumented, LGBTQ+, and disabled students, as well as student parents and caregivers.
+Grad school comes with its own set of unwritten rules. This page collects resources for current graduate students, covering funding, research and writing tools, and professional development. The [**Equity & Access**](#equity-title) section gathers support for first-generation, BIPOC, low-income, international, undocumented, LGBTQ+, and disabled students.

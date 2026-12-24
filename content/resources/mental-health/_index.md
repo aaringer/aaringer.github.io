@@ -34,7 +34,7 @@ groups:
   - title: Finding Care & Treatment
     items:
       - name: Find a CBT Therapist (ABCT)
-        url: https://www.findcbt.org
+        url: https://services.abct.org/i4a/memberDirectory/index.cfm?directory_id=3&pageID=3282
         desc: Directory of clinicians who provide evidence-based cognitive and behavioral therapies.
       - name: Psychology Today Therapist Finder
         url: https://www.psychologytoday.com/us/therapists
@@ -181,9 +181,12 @@ groups:
       - name: Cornell Self-Injury & Recovery Resources
         url: http://www.selfinjury.bctr.cornell.edu/
         desc: Research-based information on self-injury and recovery.
-      - name: American Association of Suicidology School Resources
-        url: https://suicidology.org/school-resources/
-        desc: Prevention resources for schools and educators.
+      - name: American Association of Suicidology Crisis Resources
+        url: https://www.suicidology.org/crisis-resources
+        desc: Free, confidential crisis lines by call, text, or chat, including lines in Spanish and for specific communities.
+      - name: Warning Signs of Suicide for Autistic People (PDF)
+        url: /uploads/handouts/warning-signs-of-suicide-autistic-people.pdf
+        desc: A guide by Morgan and colleagues (2026) to warning signs that may look different in autistic people, with a one-page summary. Some example scenarios describe suicide and self-harm. Shared under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
 ---
 
 Trusted mental health resources for anyone looking for support, information, or care. Choose a topic below to get started.
