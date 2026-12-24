@@ -40,7 +40,7 @@ Open `data/publications.yaml`, scroll to the `publications:` list, and append a 
     year: 2025
     type: "article-journal"
     venue: "*Journal of Full Name Here*"
-    lay_summary: "Two or three plain sentences for readers outside academia."
+    lay_summary: "Two or three sentences for readers outside academia."
     abstract: "Paste your abstract here as a single line, or leave blank."
     tags: [Personality, Health Psychology]
     featured: false
@@ -117,7 +117,7 @@ Presentation types available:
 
 ## Featuring a publication on the homepage
 
-Set `featured: true` on any entry under `publications:` to have it appear in the **Featured Publications** section on the homepage. The most recent 5 publications also appear in the **Recent Publications** section regardless of this setting.
+Set `featured: true` on any entry under `publications:` to have it appear in the **Featured Research** section on the homepage.
 
 ---
 
@@ -169,7 +169,7 @@ The image will appear as a ~130px thumbnail on the right side of the entry.
 | `year` | Four-digit year; controls which year group the entry appears under |
 | `type` | Entry type — determines the badge shown (see tables above) |
 | `venue` | Journal or conference name; wrap in `*asterisks*` to italicize |
-| `lay_summary` | 2–3 sentences for non-academic readers (about 8th-grade level); shown in the "In plain language" box. Leave out for no box |
+| `lay_summary` | 2–3 sentences for non-academic readers (about 8th-grade level); shown in the "For a broader audience" box. Leave out for no box |
 | `abstract` | Optional abstract text |
 | `tags` | List of keyword tags shown as small badges |
 | `featured` | `true` to show on the homepage Featured section (publications only) |
@@ -202,7 +202,7 @@ The image will appear as a ~130px thumbnail on the right side of the entry.
 
 At the top of each `content/resources/<page>/_index.md`:
 
-- `last_updated`: change this date whenever you edit the page's content
+- The "Last updated" date is automatic: the date of your last commit to that page's file
 - `description`: the text shown in Google results and link previews (all pages have one)
 
-The "Suggest a resource" link opens an email to you. To send people to a form instead, paste its link into `resource_feedback_url` in `config/_default/params.yaml`.
+The "Suggest a resource" link opens your Tally form in a pop-up. The form's link is `resource_feedback_url` in `config/_default/params.yaml`. Edit the questions at tally.so. Leave the setting empty (`''`) to open an email to you instead.

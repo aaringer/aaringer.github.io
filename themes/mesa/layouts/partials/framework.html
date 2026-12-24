@@ -6,14 +6,14 @@
 {{ $f := . }}
 {{ if $img }}
 <section class="section section-framework" aria-labelledby="framework-title">
-  <div class="container">
+  <div class="container container-wide">
     <h2 class="visually-hidden" id="framework-title">{{ .title }} {{ .subtitle }}</h2>
 
     {{ $alt := printf "Four nested circles, from structural to individual. %s: %s. %s: %s." .research_label .research_lead .aims_label .aims_lead }}
     {{ range .levels }}{{ $alt = printf "%s %s level. %s: %s. %s: %s." $alt .name $f.research_label .research $f.aims_label .aims }}{{ end }}
     {{ $lg := $img.Resize "2200x webp q90" }}
     {{ $md := $img.Resize "1200x webp q90" }}
-    <img class="framework-wide" data-reveal src="{{ $lg.RelPermalink }}" srcset="{{ $md.RelPermalink }} 1200w, {{ $lg.RelPermalink }} 2200w" sizes="(min-width: 1200px) 1100px, 92vw" width="{{ $lg.Width }}" height="{{ $lg.Height }}" loading="lazy" alt="{{ $alt }}">
+    <img class="framework-wide" data-reveal src="{{ $lg.RelPermalink }}" srcset="{{ $md.RelPermalink }} 1200w, {{ $lg.RelPermalink }} 2200w" sizes="(min-width: 1320px) 1240px, 92vw" width="{{ $lg.Width }}" height="{{ $lg.Height }}" loading="lazy" alt="{{ $alt }}">
 
     <div class="framework-small">
       <svg class="framework-circles" viewBox="770 135 1034 1034" aria-hidden="true">
@@ -43,6 +43,10 @@
         {{ end }}
       </div>
     </div>
+
+    {{/* Button and pop-up explaining the figure (`lay_summary` in data/framework.yaml).
+         \u00a0 is a space that never breaks, so phones split the label before "for". */}}
+    {{ with .lay_summary }}{{ partial "lay-popup.html" (dict "id" "lay-figure" "label" "Figure description for\u00a0a\u00a0broader\u00a0audience" "text" .) }}{{ end }}
   </div>
 </section>
 {{ end }}

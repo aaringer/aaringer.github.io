@@ -109,13 +109,23 @@
     </aside>
     {{ end }}
 
-    {{/* Last updated date (`last_updated` in the page's front matter) and feedback link */}}
+    {{/* Tally's hidden "page" field records which resource page the person was on */}}
+    {{ $feedback := site.Params.resource_feedback_url | default $mail }}
+    {{ if in $feedback "tally.so/r/" }}{{ $feedback = printf "%s?page=%s" $feedback (replace (urlquery .Title) "+" "%20") }}{{ end }}
+    {{/* Last updated date (automatic: the last commit that changed this page's file) and feedback link */}}
     <div class="resource-meta">
       <p>
-        {{ with .Params.last_updated }}<span>Last updated <time datetime="{{ dateFormat "2006-01-02" . }}">{{ dateFormat "January 2, 2006" . }}</time></span>{{ end }}
-        {{ with site.Params.resource_feedback_url | default $mail }}<a {{ partial "link-href.html" . }}{{ if not (hasPrefix . "mailto:") }} target="_blank" rel="noopener"{{ end }}>Suggest a resource or report a broken link</a>{{ end }}
+        {{ with .GitInfo }}{{ with .AuthorDate }}<span>Last updated <time datetime="{{ dateFormat "2006-01-02" . }}">{{ dateFormat "January 2, 2006" . }}</time></span>{{ end }}{{ end }}
+        {{ with $feedback }}<a {{ partial "link-href.html" . }}{{ if in . "tally.so/r/" }} data-form-popup="feedback-form" aria-haspopup="dialog"{{ end }}{{ if not (hasPrefix . "mailto:") }} target="_blank" rel="noopener"{{ end }}>Suggest a resource or report a broken link</a>{{ end }}
       </p>
     </div>
+    {{/* Tally form in a pop-up. It loads only when someone opens it. */}}
+    {{ if in $feedback "tally.so/r/" }}
+    <div class="lay-summary lay-popup form-popup" id="feedback-form" popover role="dialog" aria-label="Suggest a resource or report a broken link">
+      <button type="button" class="lay-close" popovertarget="feedback-form" popovertargetaction="hide" aria-label="Close" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <iframe data-src="{{ replace $feedback "/r/" "/embed/" }}&alignLeft=1&transparentBackground=1" title="Suggest a resource or report a broken link"></iframe>
+    </div>
+    {{ end }}
 
     {{ with .RegularPages.ByDate.Reverse }}
     <div class="resource-section">
@@ -132,6 +142,18 @@
 </section>
 
 <script>
+  // Open the Tally form in a pop-up. Browsers without pop-ups follow the link instead.
+  document.querySelectorAll('[data-form-popup]').forEach(function (link) {
+    var box = document.getElementById(link.dataset.formPopup);
+    if (!box || !box.showPopover) return;
+    link.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      var frame = box.querySelector('iframe');
+      if (!frame.src) frame.src = frame.dataset.src;
+      box.showPopover();
+    });
+  });
   (function () {
     var btn = document.getElementById('accordion-all');
     if (!btn) return;

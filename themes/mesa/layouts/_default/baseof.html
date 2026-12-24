@@ -105,7 +105,7 @@
             if (entry.isIntersecting) { entry.target.classList.add('painted'); brush.unobserve(entry.target); }
           });
         }, { rootMargin: '0px 0px -12% 0px', threshold: 1 });
-        document.querySelectorAll('.hero-tagline, .page-title, .values-tagline, .section-title, .clinical-heading, .pub-group-title, .resource-block-title').forEach(function (el) { brush.observe(el); });
+        document.querySelectorAll('.hero-tagline, .page-title, .values-tagline, .section-title, .clinical-heading, .pub-group-title, .resource-block-title, .mesa-divider-draw').forEach(function (el) { brush.observe(el); });
       }
     })();
   </script>

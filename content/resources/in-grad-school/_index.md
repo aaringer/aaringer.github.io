@@ -3,8 +3,6 @@ title: Navigating Grad School
 eyebrow: Resources · In Grad School
 # Shown in Google results and link previews
 description: Advice and resources for current graduate students on funding, mentorship, and the hidden curriculum, with support for first-generation students.
-# Change this date whenever you update the page's content
-last_updated: 2026-12-22
 weight: 30
 
 # EQUITY & ACCESS boxes (shown after the general boxes and a divider; thicker).

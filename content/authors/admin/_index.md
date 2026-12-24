@@ -38,7 +38,7 @@ tagline: I study how *social drivers become biologically embedded* during pregna
 
 
 
-# Plain-language version of your bio: pops up from the "In plain language" button under it.
+# Your bio for a broader audience: pops up from the "My bio for a broader audience" button under it.
 # Delete this to remove the button.
 lay_bio: |
   Alexa studies how stress during pregnancy and early life can affect the health of parents and their children. Stress from things like poverty and discrimination can leave a mark on the body. Alexa wants to learn how support from family and community can help protect against that harm. She is also training to be a therapist, and she helps students who are the first in their families to go to college find their way through school.
@@ -76,6 +76,17 @@ profiles:
     url: https://x.com/AlexaAringer
 
 
+
+# A short version for a broader audience: pops up from the button in the Interests card. Delete to remove it.
+# Formatting in pop-ups: **bold**, *italics*, [link](https://...), a blank line for a new paragraph, <br> for a line break.
+lay_interests: |
+  I want to know how the world around us shapes our health, starting before birth.
+
+  **What I study:** how things like money, racism, and stress affect parents during pregnancy, and how those effects can reach their children.
+
+  **What gives me hope:** how family, culture, and community help people heal and stay well.
+
+  **How I do it:** I combine numbers, body measures such as stress hormones, and people's own stories.
 
 interests:
 
@@ -161,8 +172,8 @@ education:
 
 Alexa Aringer is a Clinical and Developmental Psychology Ph.D. student and NSF Graduate Research Fellow in the [ORCHIDS Lab](https://blogs.uoregon.edu/orchids/) at the University of Oregon, advised by Dr. Sheila E. Crowell.
 
-<br>**Health inequities often take root before birth.** Stress shaped by poverty, discrimination, and other social conditions can become biologically embedded during pregnancy and early childhood, influencing mental and physical health across generations. Alexa's research examines how these **social drivers shape perinatal and early developmental health**, and how *family and community strengths* can buffer their effects. Using longitudinal, multi-method designs, she studies biobehavioral pathways, including hair cortisol, inflammation, DNA methylation, and sleep, to identify points where intervention can interrupt the **intergenerational transmission of emotion dysregulation**. Her work has been supported by the National Science Foundation, and her first-author research on prenatal stress and newborn outcomes has been presented at national conferences.
+**Health inequities often take root before birth.** Stress shaped by poverty, discrimination, and other social conditions can become biologically embedded during pregnancy and early childhood, influencing mental and physical health across generations. Alexa's research examines how these **social drivers shape perinatal and early developmental health**, and how *family and community strengths* can buffer their effects. Using longitudinal, multi-method designs, she studies biobehavioral pathways, including hair cortisol, inflammation, DNA methylation, and sleep, to identify points where intervention can interrupt the **intergenerational transmission of emotion dysregulation**. Her work has been supported by the National Science Foundation, and her first-author research on prenatal stress and newborn outcomes has been presented at national conferences.
 
-<br>Her clinical roots are in **community mental health** in Southern California, where she worked as a peer support specialist on an interdisciplinary care team serving youth and families. She is now completing clinical training at the UO Psychology Clinic. Across research and practice, her goal is to address health inequities at the individual, family, and community levels from a **strengths-based perspective**: partnering with families, centering community knowledge, and connecting academic medicine, behavioral health, and community systems so that *families face fewer barriers to care*.
+Her clinical roots are in **community mental health** in Southern California, where she worked as a peer support specialist on an interdisciplinary care team serving youth and families. She is now completing clinical training at the UO Psychology Clinic. Across research and practice, her goal is to address health inequities at the individual, family, and community levels from a **strengths-based perspective**: partnering with families, centering community knowledge, and connecting academic medicine, behavioral health, and community systems so that *families face fewer barriers to care*.
 
-<br>Alexa is committed to **opening doors in academia for first-generation and underrepresented students**. She mentors undergraduate researchers, serves as Co-Communications Chair of Community for Minorities in STEM at UO, and creates open resources to help students navigate the *hidden curriculum* of graduate school. Before graduate school, she was Lab Manager and Site Project Coordinator with Dr. Stacey N. Doan at the Berger Institute, Claremont McKenna College. There, she coordinated the biological health assessment arm of Project STRIVE, an NIMH-funded R37 multisite prevention trial with Black, Latinx, and Asian American high school students, led by Dr. Anna S. Lau with Drs. Stacey N. Doan, Joey Fung, and Farzana T. Adjah. At UC Riverside, she was a Research Coordinator with Dr. Tuppett M. Yates. She began at Riverside City College and earned her B.S. in Psychology, *magna cum laude* and Phi Beta Kappa, from UC Riverside.
+Alexa is committed to **opening doors in academia for first-generation and underrepresented students**. She mentors undergraduate researchers, serves as Co-Communications Chair of Community for Minorities in STEM at UO, and creates open resources to help students navigate the *hidden curriculum* of graduate school. Before graduate school, she was Lab Manager and Site Project Coordinator with Dr. Stacey N. Doan at the Berger Institute, Claremont McKenna College. There, she coordinated the biological health assessment arm of Project STRIVE, an NIMH-funded R37 multisite prevention trial with Black, Latinx, and Asian American high school students, led by Dr. Anna S. Lau with Drs. Stacey N. Doan, Joey Fung, and Farzana T. Adjah. At UC Riverside, she was a Research Coordinator with Dr. Tuppett M. Yates. She began at Riverside City College and earned her B.S. in Psychology, *magna cum laude* and Phi Beta Kappa, from UC Riverside.

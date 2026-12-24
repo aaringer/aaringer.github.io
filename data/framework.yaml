@@ -8,6 +8,13 @@
 title: Equity in Perinatal & Developmental Health
 subtitle: Across Generations
 
+# Pops up from the "Figure description for a broader audience" button. Delete to remove the button.
+lay_summary: |
+  This figure shows four layers of life that shape health: each person, their family, their community, and the larger systems around them.
+  The circles sit inside one another because the layers affect each other. Things like poverty, discrimination, and stress can harm health,
+  while family bonds and community support can help protect it. I study how this works during pregnancy and early life. My goal is to use what
+  we learn to make good care easier to get, and to build on the strengths that people and communities already have.
+
 research_label: Research
 research_lead: How social drivers shape risk and resilience across development
 aims_label: Translational Aims

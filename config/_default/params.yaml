@@ -22,8 +22,8 @@ header:
 # (The footer copyright line is `copyright` in hugo.yaml)
 
 # Resource pages: "Suggest a resource" link. Leave empty ('') to open an email to you,
-# or paste a form link (Google Forms, Qualtrics) to send people there instead.
-resource_feedback_url: ''
+# or paste a form link. Tally forms open in a pop-up; other forms open in a new tab.
+resource_feedback_url: 'https://tally.so/r/rDEpqX'
 
 # Mesa theme: browser tab title and link-preview picture
 tab_title: "Alexa Aringer, M.S. – Ph.D. Student"

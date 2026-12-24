@@ -16,7 +16,7 @@
 
 {{/* ── About: bio on the left, info cards on the right ───────────── */}}
 <section class="section section-about" id="about">
-  <div class="container about-grid">
+  <div class="container container-wide about-grid">
 
     <div class="about-main" data-reveal>
       <div class="about-bio prose">
@@ -24,22 +24,8 @@
       </div>
 
 
-      {{/* "In plain language" button: opens a pop-up with a plain version of the bio
-           (`lay_bio` in the author profile). Closes with the X, Esc, or a click outside. */}}
-      {{ with $admin.Params.lay_bio }}
-      <button type="button" class="lay-summary lay-label lay-open" popovertarget="lay-bio" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.8h5"/></svg>In plain language</button>
-      <div class="lay-summary lay-popup" id="lay-bio" popover role="dialog" aria-labelledby="lay-bio-title">
-        <p class="lay-label" id="lay-bio-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.8h5"/></svg>In plain language</p>
-        <button type="button" class="lay-close" popovertarget="lay-bio" popovertargetaction="hide" aria-label="Close" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        <div class="lay-text">{{ . | markdownify }}</div>
-      </div>
-      <script>
-        // Make the pop-up as wide as the button (and the Connect card)
-        document.getElementById('lay-bio').addEventListener('beforetoggle', function () {
-          this.style.width = document.querySelector('.lay-open').offsetWidth + 'px';
-        });
-      </script>
-      {{ end }}
+      {{/* Button and pop-up with a short bio (`lay_bio` in the author profile) */}}
+      {{ with $admin.Params.lay_bio }}{{ partial "lay-popup.html" (dict "id" "lay-bio" "label" "My bio for a broader audience" "text" .) }}{{ end }}
 
       {{/* Desktop: Connect sits under the bio */}}
       {{ partial "connect-card.html" (dict "admin" $admin "class" "connect-desktop") }}
@@ -69,6 +55,8 @@
         <ul class="info-list">
           {{ range . }}<li>{{ . }}</li>{{ end }}
         </ul>
+        {{/* Small button and pop-up (`lay_interests` in the author profile) */}}
+        {{ with $admin.Params.lay_interests }}{{ partial "lay-popup.html" (dict "id" "lay-interests" "label" "For a broader audience" "heading" "My interests" "text" . "compact" true) }}{{ end }}
       </div>
       {{ end }}
 
@@ -100,15 +88,15 @@
 {{ $allPubs := site.Data.publications.publications }}
 {{ $featured := where $allPubs "featured" true }}
 {{ if $featured }}
-{{ partial "divider.html" }}
+{{ partial "divider.html" (dict "draw" true) }}
 <section class="section section-featured" id="featured">
-  <div class="container">
+  <div class="container container-wide">
     <div class="section-header">
       <p class="eyebrow">Selected work</p>
       <h2 class="section-title">Featured Research</h2>
     </div>
     <div class="pub-list pub-list-featured">
-      {{ range (sort $featured "year" "desc") }}
+      {{ range $i, $p := (sort $featured "year" "desc") }}
       <article class="pub-item">
         <div class="pub-meta">
           <span class="pub-date">{{ (partial "pub-status.html" (dict "year" .year "kind" "pub")) | default .year }}</span>
@@ -117,7 +105,11 @@
         <h3 class="pub-title">{{ .title }}</h3>
         {{ with .author }}<p class="pub-authors">{{ . | markdownify }}</p>{{ end }}
         {{ with .venue }}<p class="pub-venue">{{ . | markdownify }}</p>{{ end }}
-        {{ partial "lay-summary.html" . }}
+        {{/* Summary opens as a pop-up here; the Research page shows it in a box (lay-summary.html) */}}
+        {{ with .lay_summary }}
+        {{ $note := "" }}{{ if in (slice 9998 8888 7777) (int $p.year) }}{{ $note = "Not yet published. Details may change after peer review." }}{{ end }}
+        {{ partial "lay-popup.html" (dict "id" (printf "lay-paper-%d" $i) "label" "Summary for a broader audience" "heading" $p.title "text" . "note" $note "compact" true) }}
+        {{ end }}
         {{ if .tags }}
         <div class="tag-list">
           {{ range .tags }}<span class="tag">{{ . }}</span>{{ end }}

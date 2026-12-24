@@ -1,4 +1,7 @@
-{{/* Section divider: a fine mesa skyline with a turquoise stone in the middle */}}
+{{/* Section divider: a fine mesa skyline with a turquoise stone in the middle.
+     Call with (dict "draw" true) to have it draw from left to right when it scrolls into view. */}}
+{{ $draw := and (reflect.IsMap .) .draw }}
+{{ if $draw }}<div class="mesa-divider-draw">{{ end }}
 <div class="mesa-divider" role="presentation" aria-hidden="true">
   <span class="mesa-divider-line"></span>
   <svg class="mesa-divider-mark" viewBox="0 0 120 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -9,3 +12,4 @@
   </svg>
   <span class="mesa-divider-line"></span>
 </div>
+{{ if $draw }}</div>{{ end }}

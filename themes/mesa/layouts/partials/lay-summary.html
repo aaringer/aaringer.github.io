@@ -1,10 +1,10 @@
-{{/* "In plain language" box: a 2-3 sentence summary for readers outside academia.
+{{/* "For a broader audience" box: a 2-3 sentence summary for readers outside academia.
      Text: `lay_summary` in data/publications.yaml. Call with one entry.
      Works in progress get a note that they are not peer reviewed yet. */}}
 {{ with .lay_summary }}
-<div class="lay-summary" role="note" aria-label="Plain-language summary">
-  <p class="lay-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.8h5"/></svg>In plain language</p>
-  <p class="lay-text">{{ . | markdownify }}</p>
+<div class="lay-summary" role="note" aria-label="Summary for a broader audience">
+  <p class="lay-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.8h5"/></svg>For a broader audience</p>
+  <div class="lay-text">{{ . | markdownify }}</div>
   {{ if in (slice 9998 8888 7777) (int $.year) }}<p class="lay-note">Not yet published. Details may change after peer review.</p>{{ end }}
 </div>
 {{ end }}

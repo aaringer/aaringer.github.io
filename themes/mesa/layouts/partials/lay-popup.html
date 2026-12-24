@@ -1,0 +1,19 @@
+{{/* A button that opens a "for a broader audience" pop-up.
+     Call with (dict "id" "unique-id" "label" "Button and pop-up title" "text" "Markdown").
+     Optional: "heading" (line above the text), "note" (small line below it),
+     "compact" true (small button that isn't full width; the pop-up keeps its standard width).
+     Closes with the X, Esc, or a click outside. */}}
+<button type="button" class="lay-summary lay-open{{ if .compact }} lay-open-compact{{ end }}" popovertarget="{{ .id }}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.8h5"/></svg>{{ .label }}</button>
+<div class="lay-summary lay-popup" id="{{ .id }}" popover role="dialog" aria-labelledby="{{ .id }}-title">
+  <p class="lay-label" id="{{ .id }}-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.8h5"/></svg>{{ .label }}</p>
+  <button type="button" class="lay-close" popovertarget="{{ .id }}" popovertargetaction="hide" aria-label="Close" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  {{ with .heading }}<p class="lay-heading">{{ . }}</p>{{ end }}
+  <div class="lay-text">{{ .text | markdownify }}</div>
+  {{ with .note }}<p class="lay-note">{{ . }}</p>{{ end }}
+</div>
+{{ if not .compact }}<script>
+  // Make the pop-up as wide as its button
+  document.getElementById({{ .id }}).addEventListener('beforetoggle', function () {
+    this.style.width = this.previousElementSibling.offsetWidth + 'px';
+  });
+</script>{{ end }}

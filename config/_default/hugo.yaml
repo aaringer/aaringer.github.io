@@ -24,7 +24,7 @@ removePathAccents: true
 ## SETTINGS
 ############################
 
-enableGitInfo: false
+enableGitInfo: true   # gives resource pages their automatic "Last updated" date
 summaryLength: 30
 pagination:
   pagerSize: 1000
@@ -41,6 +41,9 @@ imaging:
   anchor: smart
 timeout: 600000
 markup:
+  goldmark:
+    renderer:
+      unsafe: true   # lets HTML such as <br> work inside your text
   highlight:
     lineNos: false
     noClasses: false

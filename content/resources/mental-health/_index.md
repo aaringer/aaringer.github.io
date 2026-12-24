@@ -3,8 +3,6 @@ title: Mental Health Resources
 eyebrow: Resources
 # Shown in Google results and link previews
 description: Free, trusted mental health resources from Alexa Aringer, including crisis lines, ways to find a therapist, and self-help guides.
-# Change this date whenever you update the page's content
-last_updated: 2026-12-24
 weight: 10
 
 # Acknowledgment shown at the bottom of the page (Markdown allowed)
@@ -58,7 +56,7 @@ groups:
     items:
       - name: National Institute of Mental Health (NIMH)
         url: https://www.nimh.nih.gov/health/topics
-        desc: Plain-language overviews of mental health conditions and treatments.
+        desc: Overviews of mental health conditions and treatments.
       - name: Mental Health Conditions (NAMI)
         url: https://www.nami.org/About-Mental-Illness/Mental-Health-Conditions
         desc: Symptoms, causes, and treatment options for common conditions.

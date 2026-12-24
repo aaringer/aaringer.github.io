@@ -66,6 +66,7 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --container: 1140px;
+  --container-wide: 1320px;
   --container-narrow: 760px;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --header-h: 88px;
@@ -202,6 +203,7 @@ hr {
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
+.container-wide { max-width: var(--container-wide); }   /* home page, header and footer */
 .container-narrow { max-width: calc(var(--container-narrow) + 2 * var(--gutter)); }
 
 .skip-link {
@@ -250,7 +252,7 @@ hr {
 
 .nav-container {
   width: 100%;
-  max-width: var(--container);
+  max-width: var(--container-wide);
   margin: 0 auto;
   padding: 0 var(--gutter);
   display: flex;
@@ -509,12 +511,13 @@ hr {
 
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
-  gap: clamp(2.5rem, 6vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  gap: clamp(2rem, 4.5vw, 4rem);
   align-items: start;
 }
 
 .prose { max-width: 68ch; }
+.about-bio.prose { max-width: none; }
 /* "About Me" heading stays for screen readers but is hidden on screen */
 .about-bio > h2:first-child {
   position: absolute;
@@ -902,6 +905,12 @@ hr {
   margin-top: 23px;
   background: linear-gradient(90deg, transparent, var(--sandstone));
 }
+/* Home page: the line draws from left to right when it scrolls into view, then the stone pops in */
+.can-reveal .mesa-divider-draw .mesa-divider { clip-path: inset(-12px 100% -12px 0); }
+.can-reveal .mesa-divider-draw .mesa-divider-mark path:nth-child(3) { transform: scale(0); }
+.can-reveal .mesa-divider-draw.painted .mesa-divider { clip-path: inset(-12px 0 -12px 0); transition: clip-path 2.4s cubic-bezier(0.45, 0.05, 0.35, 1) 0.15s; }
+.can-reveal .mesa-divider-draw.painted .mesa-divider-mark path:nth-child(3) { transform: none; transition: transform 0.7s var(--ease) 1.3s; }
+.can-reveal .mesa-divider-draw.painted .mesa-divider:hover .mesa-divider-mark path:nth-child(3) { transform: rotate(180deg) scale(1.25); transition-delay: 0s; }
 .mesa-divider-line:last-child { background: linear-gradient(90deg, var(--sandstone), transparent); }
 
 
@@ -1885,7 +1894,7 @@ a.firstgen-badge[href]:hover, a.firstgen-badge[href]:focus-visible {
 }
 
 .footer-inner {
-  max-width: var(--container);
+  max-width: var(--container-wide);
   margin: 0 auto;
   padding: clamp(2rem, 4vw, 2.6rem) var(--gutter) 1.4rem;
 }
@@ -2473,7 +2482,7 @@ html { scrollbar-color: var(--mauve) var(--sand-100); }
 .pub-item:has(.cite-badge):is(:hover, :focus-within) { z-index: 3; }
 
 
-/* ---------- Plain-language summary boxes (partials/lay-summary.html) ---------- */
+/* ---------- "For a broader audience" boxes (partials/lay-summary.html) ---------- */
 .lay-summary {
   position: relative;
   margin: 1rem 0 0.9rem;
@@ -2498,8 +2507,11 @@ html { scrollbar-color: var(--mauve) var(--sand-100); }
   text-transform: uppercase;
   color: var(--turq-deep);
 }
-.lay-label svg { width: 1.35em; height: 1.35em; flex: none; }
+.lay-label svg, .lay-open svg { width: 1.35em; height: 1.35em; flex: none; }
 .lay-text { font-size: 1.04rem; line-height: 1.65; color: var(--ink); }
+.lay-text > :is(p, ul, ol) + :is(p, ul, ol) { margin-top: 0.8rem; }
+.lay-text :is(ul, ol) { margin-bottom: 0; padding-left: 1.3rem; }
+.lay-text a { color: var(--turq-deep); }
 .lay-summary .lay-note { margin-top: 0.5rem; font-size: 0.85rem; font-style: italic; color: var(--ink-soft); }
 
 /* Home page: the same look as a button under the bio, and the pop-up it opens */
@@ -2507,6 +2519,8 @@ html { scrollbar-color: var(--mauve) var(--sand-100); }
   justify-content: center;
   width: 100%;
   margin: 2.2rem 0 0;
+  font-size: clamp(0.82rem, 3.6vw, 1rem);
+  letter-spacing: 0.08em;
   padding: 1.05rem 1.25rem;
   box-shadow: var(--shadow);
   cursor: pointer;
@@ -2514,6 +2528,11 @@ html { scrollbar-color: var(--mauve) var(--sand-100); }
 }
 .lay-open:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--turq); }
 .lay-open:focus-visible, .lay-close:focus-visible { outline: 2px solid var(--turq-deep); outline-offset: 3px; }
+/* smaller version inside the Featured Research cards */
+.lay-summary.lay-open-compact { width: fit-content; max-width: 100%; margin: 0.9rem 0 0.3rem; padding: 0.6rem 1.1rem; font-size: 0.8rem; box-shadow: none; }
+.lay-popup .lay-heading { margin-bottom: 0.6rem; font-family: var(--font-display); font-size: 1.12rem; font-weight: 500; line-height: 1.4; color: var(--ink); }
+.info-card .lay-open-compact { margin: 1.2rem auto 0; background: var(--sand-50); }
+.section-framework .lay-open { max-width: 643px; margin: 2rem auto 0; }
 .lay-popup + script + .connect-desktop { margin-top: 1.4rem; }
 .lay-summary.lay-popup {
   position: fixed;
@@ -2551,6 +2570,10 @@ html { scrollbar-color: var(--mauve) var(--sand-100); }
 @keyframes lay-pop { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
 @keyframes lay-fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .lay-popup:popover-open, .lay-popup:popover-open::backdrop { animation: none; } }
+
+/* Tally form in a pop-up (resource pages) */
+.lay-summary.form-popup { height: min(720px, calc(100vh - 3rem)); height: min(720px, calc(100dvh - 3rem)); padding: 3.4rem 1.2rem 0.8rem; overflow: hidden; }
+.form-popup iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 /* ---------- Resource pages: last updated, feedback link ---------- */
 .resource-meta { margin-top: 1.6rem; padding-top: 1.1rem; border-top: 1px solid var(--sand-300); font-size: 0.9rem; color: var(--ink-soft); }
