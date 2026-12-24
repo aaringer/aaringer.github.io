@@ -2450,3 +2450,24 @@ html { scrollbar-color: var(--mauve) var(--sand-100); }
     .acc-item:not([open]) > .acc-body { padding-top: 0; padding-bottom: 0; }
   }
 }
+
+/* ---------- Dimensions citation badges (partials/cite-badge.html) ----------
+   Size: --cite-size is a fraction of Dimensions' own 64px small circle (0.55 = about 35px). */
+.pub-links { align-items: center; }
+.cite-badge { --cite-size: 0.55; margin-left: 0.15rem; }
+.cite-badge:not(:has(svg)) { display: none; }
+.cite-badge .__dimensions_Badge { zoom: var(--cite-size); }
+/* keep the number readable at the smaller size (Dimensions draws it at half scale) */
+.cite-badge .__dimensions_Badge .__db_score_normal { font-size: 46px !important; font-weight: 600; }
+/* the citation details pop out past the card, so the card can't clip them;
+   its strata stripe is drawn inside a rounded layer instead */
+.pub-item:has(.cite-badge) { overflow: visible; }
+.pub-item:has(.cite-badge)::before {
+  right: 0;
+  width: auto;
+  border-radius: calc(var(--radius) - 1px);
+  background-size: 5px 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.pub-item:has(.cite-badge):is(:hover, :focus-within) { z-index: 3; }

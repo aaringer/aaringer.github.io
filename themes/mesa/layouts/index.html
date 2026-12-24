@@ -111,6 +111,7 @@
           {{ with .url_html }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">HTML</a>{{ end }}
           {{ with .url_code }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">Code</a>{{ end }}
           {{ with .url_poster }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">Poster</a>{{ end }}
+          {{ partial "cite-badge.html" . }}
         </div>
       </article>
       {{ end }}

@@ -109,5 +109,7 @@
       }
     })();
   </script>
+  {{/* Dimensions citation badges (partials/cite-badge.html): only on pages that list papers */}}
+  {{ if or .IsHome (eq .Section "research") }}<script async src="https://integration-badge.dimensions.ai/static/ai/badge.js" charset="utf-8"></script>{{ end }}
 </body>
 </html>

@@ -29,6 +29,7 @@
         {{- with $p.url_poster }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">Poster</a>{{ end -}}
         {{- with $p.url_slides }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">Slides</a>{{ end -}}
         {{- with $p.url_video }}<a href="{{ . }}" class="link-btn" target="_blank" rel="noopener">Video</a>{{ end -}}
+        {{- partial "cite-badge.html" $p -}}
       </div>
     </div>
     {{ with $p.image }}

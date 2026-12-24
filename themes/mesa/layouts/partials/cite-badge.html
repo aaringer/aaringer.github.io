@@ -1,0 +1,6 @@
+{{/* Dimensions citation badge, for papers with a DOI only (never talks or posters).
+     Stays hidden until the paper has at least one citation. Call with the entry from data/publications.yaml.
+     The setup script is loaded once, in _default/baseof.html. */}}
+{{- if and .doi (in (slice "article-journal" "preprint" "paper-conference" "book-chapter") .type) -}}
+<span class="__dimensions_badge_embed__ cite-badge" data-doi="{{ .doi }}" data-style="small_circle" data-hide-zero-citations="true"></span>
+{{- end -}}
