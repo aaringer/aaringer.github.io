@@ -817,6 +817,65 @@ hr {
 
 
 /* ---------- 8. Section headings and Zia dividers ---------- */
+/* Research figure: the picture on wide screens, stacked text on small ones */
+.section-framework { padding: clamp(0.5rem, 2vw, 1.5rem) 0 clamp(2rem, 4vw, 3rem); }
+.framework-wide { display: block; width: 100%; height: auto; }
+.framework-small { display: none; }
+.framework-c1 { --level: var(--plum); }
+.framework-c2 { --level: var(--adobe-deep); }
+.framework-c3 { --level: var(--adobe); }
+.framework-c4 { --level: var(--turq-deep); }
+.framework-circles { display: block; width: min(100%, 340px); height: auto; margin: 0 auto; }
+.framework-label {
+  fill: var(--level);
+  font: 500 40px var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.framework-label.framework-c4 { font-size: 33px; letter-spacing: 0.05em; }
+.framework-pill {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.2rem auto 2rem;
+  padding: 0.8rem 1.8rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(var(--sand-50), var(--sand-50)) padding-box,
+              linear-gradient(90deg, var(--adobe), var(--mauve), var(--turq-deep)) border-box;
+  text-align: center;
+  line-height: 1.35;
+}
+.framework-pill em { display: block; font-size: 1.1rem; }
+.framework-pill span,
+.framework-small strong,
+.framework-level h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.framework-pill span { font-size: 0.75rem; color: var(--mauve); }
+.framework-small strong { display: block; font-size: 0.75rem; }
+.framework-research { color: var(--plum); }
+.framework-aims { color: var(--adobe-deep); }
+.framework-leads,
+.framework-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.framework-leads { margin-bottom: 1.4rem; text-align: center; }
+.framework-leads p { margin: 0; }
+.framework-level {
+  padding: 1.1rem 1.3rem;
+  border-left: 4px solid var(--level);
+  border-radius: 14px;
+  background: var(--sand-50);
+}
+.framework-level h3 { margin: 0 0 0.6rem; font-size: 1rem; color: var(--level); }
+.framework-level p { margin: 0 0 0.7rem; font-size: 0.98rem; line-height: 1.5; }
+.framework-level p:last-child { margin-bottom: 0; }
+@media (max-width: 960px) {
+  .framework-wide { display: none; }
+  .framework-small { display: block; }
+}
+
 .section-header { margin-bottom: 2.2rem; }
 .section-title {
   font-weight: 300;
@@ -2103,6 +2162,51 @@ html { scrollbar-color: var(--mauve) var(--sand-100); }
 }
 
 
+/* ---------- Watercolor page transitions ----------
+   Moving between pages, the old page thins to let a faint wash of colour through while
+   the new one blooms in from four soft-edged drops. Browsers without support, and
+   visitors who prefer reduced motion, get a normal page load.
+   Speed: --wash-time. Strength: --wash-thin (1 = no colour shows, 0 = strongest).
+   To turn it off, delete this block. */
+@property --bloom { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  :root { --wash-time: 1.8s; --wash-thin: 0.12; }
+  /* the header stays put while the page changes underneath */
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-group(site-header) { z-index: 2; }
+
+  ::view-transition {
+    background:
+      radial-gradient(45% 55% at 22% 32%, rgba(243, 201, 172, 0.4), transparent),
+      radial-gradient(45% 50% at 76% 24%, rgba(154, 216, 208, 0.35), transparent),
+      radial-gradient(50% 55% at 58% 74%, rgba(191, 169, 200, 0.35), transparent),
+      radial-gradient(40% 45% at 10% 90%, rgba(246, 221, 176, 0.4), transparent),
+      #F6EEE3;
+  }
+  ::view-transition-old(root) {
+    mix-blend-mode: normal;
+    animation: wash-out calc(var(--wash-time) * 0.4) ease-out both;
+  }
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    -webkit-mask-image:
+      radial-gradient(circle at 22% 32%, #000 calc(var(--bloom) - 45%), transparent calc(var(--bloom) - 0%)),
+      radial-gradient(circle at 76% 24%, #000 calc(var(--bloom) - 63%), transparent calc(var(--bloom) - 18%)),
+      radial-gradient(circle at 58% 74%, #000 calc(var(--bloom) - 53%), transparent calc(var(--bloom) - 8%)),
+      radial-gradient(circle at 10% 90%, #000 calc(var(--bloom) - 73%), transparent calc(var(--bloom) - 28%));
+    mask-image:
+      radial-gradient(circle at 22% 32%, #000 calc(var(--bloom) - 45%), transparent calc(var(--bloom) - 0%)),
+      radial-gradient(circle at 76% 24%, #000 calc(var(--bloom) - 63%), transparent calc(var(--bloom) - 18%)),
+      radial-gradient(circle at 58% 74%, #000 calc(var(--bloom) - 53%), transparent calc(var(--bloom) - 8%)),
+      radial-gradient(circle at 10% 90%, #000 calc(var(--bloom) - 73%), transparent calc(var(--bloom) - 28%));
+    animation: wash-in var(--wash-time) ease-in-out both;
+  }
+  @keyframes wash-out { to { opacity: var(--wash-thin); } }
+  @keyframes wash-in { from { --bloom: 0%; } to { --bloom: 140%; } }
+}
+
+
 /* ---------- 18. Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -2213,4 +2317,122 @@ html { scrollbar-color: var(--mauve) var(--sand-100); }
 }
 @media (prefers-reduced-motion: reduce) {
   .value-card:hover .value-art, .value-card:hover .value-note { transform: none; }
+}
+
+/* =========================================================
+   Painted details
+   Six small effects. Each numbered block stands alone, so you
+   can delete one without affecting the others.
+   ========================================================= */
+
+/* ---- 1. Strata bars paint in like a brushstroke ----
+   The script in baseof.html adds .painted when a heading scrolls into view. */
+.section-title::after, .clinical-heading::after, .pub-group-title::after, .resource-block-title::after {
+  content: "";
+  display: block;
+  width: 72px;
+  margin-top: 0.7rem;
+  background: var(--strata);
+}
+.hero-tagline::after, .page-title::after, .values-tagline::after, .section-title::after, .clinical-heading::after, .pub-group-title::after, .resource-block-title::after {
+  height: 7px;
+  border-radius: 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1,5 C3,2 9,1.6 18,2 C32,1.2 46,2.6 60,1.8 C74,1.2 86,2.4 99,4.6 C92,6 86,7 78,7.4 C66,9 52,7.6 40,8.4 C27,9.2 12,8.8 4,7.8 C1.6,7.2 .6,6.2 1,5 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1,5 C3,2 9,1.6 18,2 C32,1.2 46,2.6 60,1.8 C74,1.2 86,2.4 99,4.6 C92,6 86,7 78,7.4 C66,9 52,7.6 40,8.4 C27,9.2 12,8.8 4,7.8 C1.6,7.2 .6,6.2 1,5 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.can-reveal :is(.hero-tagline, .page-title, .values-tagline, .section-title, .clinical-heading, .pub-group-title, .resource-block-title)::after {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s cubic-bezier(0.6, 0.05, 0.25, 1) 0.35s;
+}
+.can-reveal :is(.hero-tagline, .page-title, .values-tagline, .section-title, .clinical-heading, .pub-group-title, .resource-block-title).painted::after {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---- 2. Watercolor wash behind links on hover ----
+   Links alternate between peach and turquoise. */
+:is(.prose, .page-content, .list-intro, .resources-intro, .clinical-col-body, .timeline-summary, .pub-venue, .acc-body, .resource-block-intro, .resource-credit) a:not([class]) {
+  --wash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M3,21 C1,12 7,6 17,7 C31,3 44,9 60,5 C78,2 92,8 110,5 C128,2 143,8 160,4 C176,2 190,5 196,13 C200,20 197,30 189,33 C174,38 160,32 143,36 C124,39 109,33 91,36 C72,39 57,33 39,36 C24,38 9,37 5,30 C3,27 3,24 3,21 Z' fill='%23F3C9AC' fill-opacity='.6' stroke='%23D98A62' stroke-opacity='.55' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M22,14 C52,9 88,16 122,11 C148,8 172,12 180,18 C170,27 132,24 100,27 C66,30 30,28 20,22 Z' fill='%23F3C9AC' fill-opacity='.45'/%3E%3C/svg%3E");
+  padding: 0.08em 0.22em;
+  margin: 0 -0.22em;
+  background-image: var(--wash);
+  background-repeat: no-repeat;
+  background-position: 0 50%;
+  background-size: 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.55s var(--ease), color 0.2s ease, text-decoration-color 0.3s ease;
+}
+:is(.prose, .page-content, .list-intro, .resources-intro, .clinical-col-body, .timeline-summary, .pub-venue, .acc-body, .resource-block-intro, .resource-credit) a:not([class]):nth-of-type(even),
+.acc-list li:nth-child(even) a:not([class]) {
+  --wash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M3,21 C1,12 7,6 17,7 C31,3 44,9 60,5 C78,2 92,8 110,5 C128,2 143,8 160,4 C176,2 190,5 196,13 C200,20 197,30 189,33 C174,38 160,32 143,36 C124,39 109,33 91,36 C72,39 57,33 39,36 C24,38 9,37 5,30 C3,27 3,24 3,21 Z' fill='%239AD8D0' fill-opacity='.6' stroke='%232A9D99' stroke-opacity='.55' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M22,14 C52,9 88,16 122,11 C148,8 172,12 180,18 C170,27 132,24 100,27 C66,30 30,28 20,22 Z' fill='%239AD8D0' fill-opacity='.45'/%3E%3C/svg%3E");
+}
+:is(.prose, .page-content, .list-intro, .resources-intro, .clinical-col-body, .timeline-summary, .pub-venue, .acc-body, .resource-block-intro, .resource-credit) a:not([class]):is(:hover, :focus-visible) {
+  background-size: 100% 100%;
+  color: var(--ink);
+  text-decoration-color: transparent;
+}
+
+/* ---- 3. Desert light: morning peach to dusk lavender as you scroll ---- */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(ellipse at 85% 8%, rgba(191, 169, 200, 0.75), transparent 60%),
+        radial-gradient(ellipse at 10% 25%, rgba(214, 196, 220, 0.8), transparent 60%),
+        radial-gradient(ellipse at 50% 105%, rgba(231, 167, 130, 0.5), transparent 50%),
+        #E9DEE6;
+      animation: desert-dusk linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes desert-dusk { from { opacity: 0; } to { opacity: 0.6; } }  /* last number = strength */
+  }
+}
+
+/* ---- 4. Ink-bloom buttons ---- */
+@property --spread { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.btn-primary, .btn-outline, .connect-pill, .link-btn {
+  --dye: var(--plum);
+  background-image: radial-gradient(circle at 50% 50%, var(--dye) var(--spread), transparent calc(var(--spread) * 1.35));
+  transition: --spread 0.6s ease-out, color 0.3s ease, border-color 0.35s ease 0.2s, transform 0.25s var(--ease), box-shadow 0.3s ease;
+}
+.btn-outline { --dye: var(--ink); }
+.link-btn { --dye: var(--turq-deep); }
+:is(.btn-primary, .btn-outline, .connect-pill, .link-btn):is(:hover, :focus-visible) {
+  --spread: 102%;
+  background-image: radial-gradient(circle at 50% 50%, var(--dye) var(--spread), transparent calc(var(--spread) * 1.35));
+  color: var(--sand-50);
+}
+.btn-primary:is(:hover, :focus-visible) { background-color: var(--adobe-deep); }
+.btn-outline:is(:hover, :focus-visible), .link-btn:is(:hover, :focus-visible) { background-color: transparent; }
+.connect-pill:is(:hover, :focus-visible) { background-color: var(--sand-100); border-color: var(--plum); }
+.btn-primary::before { display: none; }  /* replaces the old sunlight sweep */
+
+/* ---- 5. Text highlight: peach for reading text, turquoise for headings ---- */
+::selection { background: var(--peach); color: var(--ink); }
+:is(h1, h2, h3, h4, em, strong, a, .hero-tagline, .values-tagline)::selection { background: #9AD8D0; color: var(--ink); }
+
+/* ---- 6. Resources boxes glide open and closed ---- */
+@supports selector(::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    .acc-item::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.5s var(--ease), opacity 0.4s ease, content-visibility 0.5s allow-discrete;
+    }
+    .acc-item[open]::details-content { grid-template-rows: 1fr; opacity: 1; }
+    .acc-item > .acc-body {
+      min-height: 0;
+      overflow: hidden;
+      animation: none;
+      transition: padding 0.5s var(--ease);
+    }
+    .acc-item:not([open]) > .acc-body { padding-top: 0; padding-bottom: 0; }
+  }
 }

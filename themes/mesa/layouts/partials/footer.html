@@ -19,7 +19,7 @@
       {{ with $admin.Params.profiles }}
       <div class="social-links footer-social">
         {{ range . }}
-        <a href="{{ .url }}" class="social-link" title="{{ .label | default (path.Base .icon | humanize) }}" aria-label="{{ .label | default (path.Base .icon | humanize) }}" target="_blank" rel="noopener noreferrer">
+        <a {{ partial "link-href.html" .url }} class="social-link" title="{{ .label | default (path.Base .icon | humanize) }}" aria-label="{{ .label | default (path.Base .icon | humanize) }}" target="_blank" rel="noopener noreferrer">
           {{ partial "icon.html" .icon }}
         </a>
         {{ end }}

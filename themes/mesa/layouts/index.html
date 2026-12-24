@@ -76,6 +76,9 @@
   </div>
 </section>
 
+{{/* ── Research figure (text for small screens: data/framework.yaml) ── */}}
+{{ partial "framework.html" $admin }}
+
 {{/* ── Featured publications ──────────────────────────────────────── */}}
 {{ $allPubs := site.Data.publications.publications }}
 {{ $featured := where $allPubs "featured" true }}

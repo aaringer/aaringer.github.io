@@ -1,0 +1,49 @@
+{{/* Research figure on the home page.
+     Wide screens: the picture "Website figure.png" from content/authors/admin/.
+     Phones and tablets: circles plus readable text from data/framework.yaml. */}}
+{{ $img := .Resources.GetMatch "Website figure*" }}
+{{ with site.Data.framework }}
+{{ $f := . }}
+{{ if $img }}
+<section class="section section-framework" aria-labelledby="framework-title">
+  <div class="container">
+    <h2 class="visually-hidden" id="framework-title">{{ .title }} {{ .subtitle }}</h2>
+
+    {{ $alt := printf "Four nested circles, from structural to individual. %s: %s. %s: %s." .research_label .research_lead .aims_label .aims_lead }}
+    {{ range .levels }}{{ $alt = printf "%s %s level. %s: %s. %s: %s." $alt .name $f.research_label .research $f.aims_label .aims }}{{ end }}
+    {{ $lg := $img.Resize "2200x webp q90" }}
+    {{ $md := $img.Resize "1200x webp q90" }}
+    <img class="framework-wide" data-reveal src="{{ $lg.RelPermalink }}" srcset="{{ $md.RelPermalink }} 1200w, {{ $lg.RelPermalink }} 2200w" sizes="(min-width: 1200px) 1100px, 92vw" width="{{ $lg.Width }}" height="{{ $lg.Height }}" loading="lazy" alt="{{ $alt }}">
+
+    <div class="framework-small">
+      <svg class="framework-circles" viewBox="770 135 1034 1034" aria-hidden="true">
+        <g stroke-width="4">
+          <circle cx="1287" cy="651" r="509" fill="#EBE1EE" stroke="#5F4A70"/>
+          <circle cx="1287" cy="779" r="381" fill="#F6EEE3" stroke="#BC836C"/>
+          <circle cx="1287" cy="902" r="258" fill="#FBE2D3" stroke="#D9977A"/>
+          <circle cx="1287" cy="1015" r="144" fill="#D3EDE9" stroke="#5F9F99"/>
+        </g>
+        {{ $y := slice 285 537 775 1030 }}
+        {{ range $i, $l := first 4 .levels }}<text class="framework-label framework-c{{ add $i 1 }}" x="1287" y="{{ index $y $i }}" text-anchor="middle">{{ $l.name }}</text>{{ end }}
+      </svg>
+      <p class="framework-pill" aria-hidden="true"><em>{{ .title }}</em><span>{{ .subtitle }}</span></p>
+
+      <div class="framework-leads">
+        <p><strong class="framework-research">{{ .research_label }}</strong><em>{{ .research_lead }}</em></p>
+        <p><strong class="framework-aims">{{ .aims_label }}</strong><em>{{ .aims_lead }}</em></p>
+      </div>
+
+      <div class="framework-levels">
+        {{ range $i, $l := .levels }}
+        <div class="framework-level framework-c{{ add $i 1 }}">
+          <h3>{{ $l.name }}</h3>
+          <p><strong class="framework-research">{{ $f.research_label }}</strong>{{ $l.research }}</p>
+          <p><strong class="framework-aims">{{ $f.aims_label }}</strong>{{ $l.aims }}</p>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ end }}

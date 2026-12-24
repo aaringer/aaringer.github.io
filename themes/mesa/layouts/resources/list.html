@@ -73,7 +73,7 @@
           </summary>
           <div class="acc-body equity-body">
             {{ with .intro }}<div class="equity-intro">{{ . | markdownify }}</div>{{ end }}
-            {{ if and .ask $mail }}<a href="{{ $mail }}" class="btn btn-primary equity-ask">Ask me anything</a>{{ end }}
+            {{ if and .ask $mail }}<a {{ partial "link-href.html" $mail }} class="btn btn-primary equity-ask">Ask me anything</a>{{ end }}
             {{ with .groups }}
             <div class="equity-groups">
               {{ range . }}

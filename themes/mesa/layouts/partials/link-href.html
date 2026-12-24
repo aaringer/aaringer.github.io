@@ -1,0 +1,15 @@
+{{/* Returns the href attribute for a link. Call with a URL string.
+     Email (mailto:) addresses are written backwards and in two pieces, so simple
+     spam bots can't collect them; the script in _default/baseof.html rebuilds the
+     link when the page loads. Without JavaScript the link goes to the first
+     organization URL in the author profile (the UO directory page) instead. */}}
+{{ $attr := printf "href=%q" . }}
+{{ if hasPrefix . "mailto:" }}
+  {{ $parts := split (strings.TrimPrefix "mailto:" .) "@" }}
+  {{ $user := delimit (collections.Reverse (split (index $parts 0) "")) "" }}
+  {{ $host := delimit (collections.Reverse (split (index $parts 1) "")) "" }}
+  {{ $fallback := "#" }}
+  {{ with site.GetPage "authors/admin" }}{{ range first 1 .Params.organizations }}{{ $fallback = .url }}{{ end }}{{ end }}
+  {{ $attr = printf "href=%q data-eu=%q data-eh=%q" $fallback $user $host }}
+{{ end }}
+{{ return (safeHTMLAttr $attr) }}

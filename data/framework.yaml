@@ -1,0 +1,29 @@
+# Text for the research figure on the home page.
+#
+# Computers show the picture: content/authors/admin/Website figure.png
+# Phones and tablets show the text below instead, because the words in the
+# picture would be too small to read. Screen readers also use this text.
+# If you change the wording in the picture, change it here too.
+
+title: Equity in Perinatal & Developmental Health
+subtitle: Across Generations
+
+research_label: Research
+research_lead: How social drivers shape risk and resilience across development
+aims_label: Translational Aims
+aims_lead: How I hope to cultivate resilience and advance health equity
+
+# From the outer circle to the inner one. Keep the four in this order.
+levels:
+  - name: Structural
+    research: Intersecting systems of oppression, poverty, and inequitable access to resources and/or care
+    aims: Bridging institutional medicine, behavioral health, and community systems to widen access to care
+  - name: Community
+    research: Discrimination, minority stress, community resources, and social support
+    aims: Partnering with communities to identify strengths, priorities, and needs to support collective healing
+  - name: Family
+    research: Intergenerational transmission of trauma and emotion dysregulation; bidirectional family processes
+    aims: Providing culturally responsive, strengths-based care informed by lived experience
+  - name: Individual
+    research: Stress biology (e.g., cortisol, inflammation, sleep), high-effort coping, and emotion regulation processes
+    aims: Recognizing both the strengths and costs of adaptation in care, from suicide prevention to sleep health

@@ -4,7 +4,7 @@
 {{ $mail := "" }}
 {{ if ne .link false }}{{ with site.GetPage "authors/admin" }}{{ range .Params.profiles }}{{ if eq .icon "at-symbol" }}{{ $mail = .url }}{{ end }}{{ end }}{{ end }}{{ end }}
 {{ $id := .id | default "fg" }}
-{{ if $mail }}<a class="firstgen-badge" href="{{ $mail }}" aria-label="First-generation student. Ask me anything: email me">{{ else }}<span class="firstgen-badge" role="img" aria-label="First-generation student badge: ask me anything">{{ end }}
+{{ if $mail }}<a class="firstgen-badge" {{ partial "link-href.html" $mail }} aria-label="First-generation student. Ask me anything: email me">{{ else }}<span class="firstgen-badge" role="img" aria-label="First-generation student badge: ask me anything">{{ end }}
   <svg viewBox="0 0 220 220" aria-hidden="true" focusable="false">
     <defs>
       <path id="{{ $id }}-ring" d="M110,110 m-83,0 a83,83 0 1,1 166,0 a83,83 0 1,1 -166,0"/>

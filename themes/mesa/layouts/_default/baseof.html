@@ -25,6 +25,13 @@
       var toggle = document.getElementById('nav-toggle');
       var menu = document.getElementById('nav-menu');
 
+      // Rebuild the scrambled email links (see partials/link-href.html)
+      var flip = function (t) { return t.split('').reverse().join(''); };
+      document.querySelectorAll('a[data-eu]').forEach(function (a) {
+        a.href = 'mail' + 'to:' + flip(a.dataset.eu) + '@' + flip(a.dataset.eh);
+        a.removeAttribute('target');
+      });
+
       // Light deterrent: no right-click menu or dragging on the portrait or research figure
       document.querySelectorAll('.portrait-frame, .framework-wide').forEach(function (el) {
         ['contextmenu', 'dragstart'].forEach(function (type) {
@@ -91,6 +98,14 @@
           });
         }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
         items.forEach(function (el) { io.observe(el); });
+
+        // Paint the strata bar under each heading when it comes into view
+        var brush = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) { entry.target.classList.add('painted'); brush.unobserve(entry.target); }
+          });
+        }, { rootMargin: '0px 0px -12% 0px', threshold: 1 });
+        document.querySelectorAll('.hero-tagline, .page-title, .values-tagline, .section-title, .clinical-heading, .pub-group-title, .resource-block-title').forEach(function (el) { brush.observe(el); });
       }
     })();
   </script>

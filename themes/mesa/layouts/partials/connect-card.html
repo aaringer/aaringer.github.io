@@ -8,7 +8,7 @@
   <div class="connect-primary">
     {{ range . }}{{ if in $featured .icon }}
     {{ $isMail := eq .icon "at-symbol" }}
-    <a href="{{ .url }}" aria-label="{{ if $isMail }}Email me{{ else }}Google Scholar profile{{ end }}" class="connect-pill{{ if $isMail }} connect-pill-mail{{ end }}"{{ if not $isMail }} target="_blank" rel="noopener noreferrer"{{ end }}>
+    <a {{ partial "link-href.html" .url }} aria-label="{{ if $isMail }}Email me{{ else }}Google Scholar profile{{ end }}" class="connect-pill{{ if $isMail }} connect-pill-mail{{ end }}"{{ if not $isMail }} target="_blank" rel="noopener noreferrer"{{ end }}>
       <span class="connect-pill-icon">{{ partial "icon.html" .icon }}</span>
       <span class="connect-pill-text">
         <span class="connect-pill-label">{{ if $isMail }}Email{{ else }}Scholar{{ end }}</span>
@@ -26,7 +26,7 @@
   </div>
   <div class="social-links">
     {{ range . }}{{ if not (in $featured .icon) }}
-    <a href="{{ .url }}" class="social-link" title="{{ .label | default (path.Base .icon | humanize) }}" aria-label="{{ .label | default (path.Base .icon | humanize) }}" target="_blank" rel="noopener noreferrer">
+    <a {{ partial "link-href.html" .url }} class="social-link" title="{{ .label | default (path.Base .icon | humanize) }}" aria-label="{{ .label | default (path.Base .icon | humanize) }}" target="_blank" rel="noopener noreferrer">
       {{ partial "icon.html" .icon }}
     </a>
     {{ end }}{{ end }}
