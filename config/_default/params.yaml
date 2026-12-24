@@ -5,7 +5,8 @@ marketing:
   seo:
     site_type: Person
     org_name: 'Alexa Aringer'
-    description: 'Personal academic website of Alexa Aringer, PhD student in Clinical and Developmental Psychology at the University of Oregon.'
+    # Used for the home page; every other page has its own `description` at the top of its file
+    description: 'Alexa Aringer is a clinical and developmental psychology Ph.D. student at the University of Oregon studying stress and resilience in pregnancy and early life.'
     twitter: ''
   analytics:
     google_analytics: ''
@@ -18,10 +19,11 @@ header:
     logo:
       text: "Alexa Aringer"
 
-# Site footer
-footer:
-  copyright:
-    notice: '© {year} Alexandra S. Aringer. All rights reserved.'
+# (The footer copyright line is `copyright` in hugo.yaml)
+
+# Resource pages: "Suggest a resource" link. Leave empty ('') to open an email to you,
+# or paste a form link (Google Forms, Qualtrics) to send people there instead.
+resource_feedback_url: ''
 
 # Mesa theme: browser tab title and link-preview picture
 tab_title: "Alexa Aringer, M.S. – Ph.D. Student"

@@ -40,6 +40,7 @@ Open `data/publications.yaml`, scroll to the `publications:` list, and append a 
     year: 2025
     type: "article-journal"
     venue: "*Journal of Full Name Here*"
+    lay_summary: "Two or three plain sentences for readers outside academia."
     abstract: "Paste your abstract here as a single line, or leave blank."
     tags: [Personality, Health Psychology]
     featured: false
@@ -168,6 +169,7 @@ The image will appear as a ~130px thumbnail on the right side of the entry.
 | `year` | Four-digit year; controls which year group the entry appears under |
 | `type` | Entry type — determines the badge shown (see tables above) |
 | `venue` | Journal or conference name; wrap in `*asterisks*` to italicize |
+| `lay_summary` | 2–3 sentences for non-academic readers (about 8th-grade level); shown in the "In plain language" box. Leave out for no box |
 | `abstract` | Optional abstract text |
 | `tags` | List of keyword tags shown as small badges |
 | `featured` | `true` to show on the homepage Featured section (publications only) |
@@ -193,3 +195,14 @@ The image will appear as a ~130px thumbnail on the right side of the entry.
 - [ ] Filled in `doi` or `url_*` fields for any links to show
 - [ ] Placed any downloadable files in `static/uploads/` and referenced them with `/uploads/filename`
 - [ ] Placed any figure image in `static/uploads/` and set `image: "/uploads/filename"`
+
+---
+
+## Resource pages: date, description and feedback link
+
+At the top of each `content/resources/<page>/_index.md`:
+
+- `last_updated`: change this date whenever you edit the page's content
+- `description`: the text shown in Google results and link previews (all pages have one)
+
+The "Suggest a resource" link opens an email to you. To send people to a form instead, paste its link into `resource_feedback_url` in `config/_default/params.yaml`.

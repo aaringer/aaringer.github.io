@@ -19,8 +19,12 @@
 {{ $pubYears := slice }}{{ range $published }}{{ if not (in $pubYears .year) }}{{ $pubYears = $pubYears | append .year }}{{ end }}{{ end }}
 {{ $presYears := slice }}{{ range $presDone }}{{ if not (in $presYears .year) }}{{ $presYears = $presYears | append .year }}{{ end }}{{ end }}
 
-{{ $firstCount := 0 }}
-{{ range $pubs }}{{ if hasPrefix (trim .author " ") "**Aringer" }}{{ $firstCount = add $firstCount 1 }}{{ end }}{{ end }}
+{{/* First-author work: published/in press papers and manuscripts are never mixed in one number.
+     Shows "First-author manuscripts" until a first-author paper is in press or out. */}}
+{{ $firstPapers := 0 }}{{ $firstMs := 0 }}
+{{ range $pubs }}{{ if hasPrefix (trim .author " ") "**Aringer" }}
+  {{ if or (lt .year 7000) (eq .year 9999) }}{{ $firstPapers = add $firstPapers 1 }}{{ else }}{{ $firstMs = add $firstMs 1 }}{{ end }}
+{{ end }}{{ end }}
 
 {{ $types := slice }}{{ range ($pubs | append $presns) }}{{ if not (in $types .type) }}{{ $types = $types | append .type }}{{ end }}{{ end }}
 
@@ -53,7 +57,8 @@
         <div><dt>Peer-reviewed</dt><dd>{{ $peerCount }}</dd><p class="stat-note">published or in press</p></div>
         {{ if $msCount }}<div><dt>Works in progress</dt><dd>{{ $msCount }}</dd><p class="stat-note">in revision, review or prep</p></div>{{ end }}
         <div><dt>Presentations</dt><dd>{{ len $presns }}</dd><p class="stat-note">talks, posters &amp; symposia</p></div>
-        {{ if $firstCount }}<div><dt>First author</dt><dd>{{ $firstCount }}</dd><p class="stat-note">publications</p></div>{{ end }}
+        {{ if $firstPapers }}<div><dt>First-author papers</dt><dd>{{ $firstPapers }}</dd><p class="stat-note">published or in press</p></div>
+        {{ else if $firstMs }}<div><dt>First-author manuscripts</dt><dd>{{ $firstMs }}</dd><p class="stat-note">in revision, review or prep</p></div>{{ end }}
       </dl>
     </header>
 
@@ -100,7 +105,7 @@
         <p class="research-empty" id="research-empty" hidden>Nothing matches that search. <button type="button" class="link-reset" id="research-reset">Clear filters</button></p>
 
         <h2 class="pub-group-title" id="h-publications">Publications</h2>
-        <p class="pub-legend">My name is in bold. Links to papers appear under each entry.</p>
+        <p class="pub-legend">My name is in bold. Each paper has a short summary in plain language.</p>
 
         <section class="pubs-section" id="peer-reviewed" aria-labelledby="h-peer">
           <h3 class="pub-section-heading" id="h-peer">Peer-Reviewed</h3>

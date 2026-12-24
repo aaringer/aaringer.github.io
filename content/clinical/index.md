@@ -1,6 +1,8 @@
 ---
 title: Clinical
 type: clinical
+# Shown in Google results and link previews
+description: "Clinical training and approach of Alexa Aringer, M.S., a student clinician at the University of Oregon: CBT, sleep treatment, and affirming care."
 
 # Short introduction at the top of the page (Markdown is fine)
 intro: |

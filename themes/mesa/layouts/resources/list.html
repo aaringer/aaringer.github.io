@@ -109,6 +109,15 @@
     </aside>
     {{ end }}
 
+    {{/* Last updated date (`last_updated` in the page's front matter), feedback link, license */}}
+    <div class="resource-meta">
+      <p>
+        {{ with .Params.last_updated }}<span>Last updated <time datetime="{{ dateFormat "2006-01-02" . }}">{{ dateFormat "January 2, 2006" . }}</time></span>{{ end }}
+        {{ with site.Params.resource_feedback_url | default $mail }}<a {{ partial "link-href.html" . }}{{ if not (hasPrefix . "mailto:") }} target="_blank" rel="noopener"{{ end }}>Suggest a resource or report a broken link</a>{{ end }}
+      </p>
+      <p>The text on this page is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY 4.0</a>: you may share and adapt it if you credit Alexa Aringer. Linked websites, images, and materials from others keep their own terms.</p>
+    </div>
+
     {{ with .RegularPages.ByDate.Reverse }}
     <div class="resource-section">
       {{ range . }}

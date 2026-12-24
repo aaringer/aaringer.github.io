@@ -1,6 +1,10 @@
 ---
 title: Applying to Grad School
 eyebrow: Resources · Before Grad School
+# Shown in Google results and link previews
+description: Tips and links for applying to psychology graduate programs, with sections for first-generation, BIPOC, low-income, and international students.
+# Change this date whenever you update the page's content
+last_updated: 2026-12-22
 weight: 20
 
 # EQUITY & ACCESS boxes (shown after the general boxes and a divider; thicker).

@@ -12,6 +12,9 @@
 # Real years (and In Press) are listed under "Peer-Reviewed"; 9998, 8888 and
 # 7777 are listed under "Manuscripts". Change the code to the year once published.
 
+# lay_summary: 2-3 sentences for readers outside academia (about an 8th-grade level).
+# Shown in the "In plain language" box on the home and Research pages. Leave out for no box.
+
 publications:
 
   - title: "Positive daily events as a source of resilience: Queer identity, coping, and suicidal ideation in rural adults."
@@ -19,6 +22,7 @@ publications:
     year: 7777
     type: "article-journal"
     venue: ""
+    lay_summary: "Queer people in rural areas often face stigma, and many have few places to turn for support. This study looks at everyday good moments, such as feeling accepted for who you are, and asks whether they help protect against thoughts of suicide. The goal is to learn what helps people stay well, not only what causes harm."
     tags: []
     featured: true
     doi: ""
@@ -36,6 +40,7 @@ publications:
     year: 8888
     type: "article-journal"
     venue: "*Journal of Pediatrics*"
+    lay_summary: "Cortisol is a hormone the body makes in response to stress, and it builds up in hair over time. This study asks whether the cortisol in a pregnant person's hair is linked to their baby's health at birth. It also asks whether feeling supported by other people changes that link."
     tags: []
     featured: true
     doi: ""
@@ -53,6 +58,7 @@ publications:
     year: 7777
     type: "article-journal"
     venue: ""
+    lay_summary: "Stress can happen at any point in life, from childhood through pregnancy. This study asks whether the timing of stress matters for levels of cortisol, a stress hormone, during pregnancy and after birth. Knowing which times matter most could show when support would help the most."
     tags: []
     featured: false
     doi: ""
@@ -70,6 +76,7 @@ publications:
     year: 8888
     type: "article-journal"
     venue: "*SSM - Mental Health*"
+    lay_summary: "Researchers talked with 41 pregnant Latinas in Utah about racism and how they cope with it. Most had faced discrimination at some point in their lives. Those who had support from others and felt good about their ethnic identity tended to have fewer signs of depression, which points to the need for pregnancy care that respects culture and builds on women's strengths."
     tags: [Pregnancy, Racism and Discrimination, Latinx Psychology, Coping Processes, Mixed Methods]
     featured: true
     doi: ""
@@ -83,10 +90,11 @@ publications:
     image: ""
     
   - title: "Validation of the john henryism active coping scale among high-achieving Black, Asian American and Pacific Islander, and Latine adolescents"
-    author: "Meza Lazaro, Y., Arce, M. A., Son, T. H., Fung, J., **Aringer, A. S.**, Doan, S. N., Adjah, F. S., & Lau, A."
+    author: "Meza Lazaro, Y., Arce, M. A., Son, T. H., Fung, J., **Aringer, A. S.**, Doan, S. N., Adjah, F. T., & Lau, A."
     year: 9998
     type: "article-journal"
     venue: "*American Journal of Orthopsychiatry*"
+    lay_summary: "Some people handle hard situations by pushing themselves to work harder and harder. Researchers call this John Henryism, after the folk hero who worked himself to death. This study tests whether a survey about this way of coping works well for high-achieving Black, Asian American and Pacific Islander, and Latine teens, so that future research on their health can rely on it."
     tags: [John Henryism, Psychometrics, Adolescent Mental Health, Cultural Psychology, Measurement Validation]
     featured: false
     doi: ""
@@ -104,6 +112,7 @@ publications:
     year: 2026
     type: "article-journal"
     venue: "*Infant Behavior and Development*"
+    lay_summary: "Sleep helps newborns' brains and bodies grow, but it is hard to study at home. In this study, 39 newborns wore a smart sock that tracked their sleep for two weeks. Deep sleep went up each week while daytime sleep went down, and the sock was a workable way to follow how sleep changes in the first weeks of life."
     tags: [Infant Sleep, Wearables, Ecological Monitoring, Developmental Psychophysiology]
     featured: false
     doi: "10.1016/j.infbeh.2026.102200"
@@ -116,11 +125,12 @@ publications:
     url_slides: ""
     image: ""
 
-  - title: "An empirical examination of the striving persistent behavioral style among high achieving Black and Latine adolescents"
-    author: "Arce, M. A., Meza Lazaro, Y., Lechuga, C., **Aringer, A. S.**, Doan, S. N., Fung, J., Adjah, F. S., & Lau, A."
+  - title: "An empirical examination of the striving persistent behavioral style among high achieving Black and Latine youth"
+    author: "Arce, M. A., Meza Lazaro, Y., Lechuga, C., **Aringer, A. S.**, Doan, S. N., Adjah, F. T., Fung, J. J., & Lau, A. S."
     year: 2026
     type: "article-journal"
     venue: "*Journal of Prevention and Health Promotion*"
+    lay_summary: "Some students of color work very hard to succeed despite stress and barriers, and that effort may carry hidden costs for their mental health. Across two studies of high-achieving Black and Latine high schoolers, emotion suppression consistently predicted depression symptoms, even though pressure to achieve was not linked to depression in the first study. Hiding emotions to stay on track may take a toll, so supports that help students express emotions could matter."
     tags: [Adolescent Development, Health Equity, High-Effort Coping, Minority Youth, Prevention Science]
     featured: true
     doi: "10.1177/26320770261463552"
@@ -138,6 +148,7 @@ publications:
     year: 2024
     type: "article-journal"
     venue: "*Journal of Racial and Ethnic Health Disparities*"
+    lay_summary: "Long-term stress can cause wear and tear on the body, including the heart, hormones, and metabolism. In a study of 150 college students, those with more wear and tear tended to have more depression symptoms a year and a half later, even after counting the symptoms they started with. This link was found in men but not women, and it was strongest for Black men."
     abstract: ""
     tags: [Allostatic load, Weathering Hypothesis, Depressive symptoms, Longitudinal study, Young adult mental health]
     featured: false
@@ -151,11 +162,12 @@ publications:
     url_slides: ""
     image: ""
 
-  - title: "A longitudinal investigation of caregiving environments, parasympathetic nervous system functioning, and adolescent post-traumatic stress symptoms during COVID-19: Evidence for high resting RSA as a susceptibility factor"
+  - title: "A longitudinal investigation of caregiving and adolescent post-traumatic stress symptoms during COVID-19: Evidence for high resting RSA as a susceptibility factor"
     author: "Linde-Krieger, L., Rudd, K. L., **Aringer, A. S.**, & Yates, T. M."
     year: 2024
     type: "article-journal"
     venue: "*Psychological Medicine*"
+    lay_summary: "Many teens had more trauma-related stress during COVID-19, but it did not affect everyone the same way. This study followed 225 young people and their caregivers from childhood into the pandemic. Teens whose heart rhythms showed a more sensitive nervous system had the least stress when home felt secure, and the most stress when it did not."
     abstract: ""
     tags: [adolescence, caregiving, COVID-19, diathesis stress/dual risk, differential susceptibility/biological sensitivity to context, post-traumatic stress, psychophysiology]
     featured: false

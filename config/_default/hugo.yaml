@@ -3,7 +3,7 @@
 
 # Website name
 title: Alexa Aringer
-copyright: "© {year} Alexandra S. Aringer. All rights reserved."
+copyright: "© {year} Alexandra S. Aringer. All rights reserved, except the text of the resource pages, which is shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)."
 
 # Custom theme — no external dependencies
 theme: mesa

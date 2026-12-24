@@ -100,6 +100,7 @@
         <h3 class="pub-title">{{ .title }}</h3>
         {{ with .author }}<p class="pub-authors">{{ . | markdownify }}</p>{{ end }}
         {{ with .venue }}<p class="pub-venue">{{ . | markdownify }}</p>{{ end }}
+        {{ partial "lay-summary.html" . }}
         {{ if .tags }}
         <div class="tag-list">
           {{ range .tags }}<span class="tag">{{ . }}</span>{{ end }}

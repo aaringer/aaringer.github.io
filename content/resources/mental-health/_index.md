@@ -1,6 +1,10 @@
 ---
 title: Mental Health Resources
 eyebrow: Resources
+# Shown in Google results and link previews
+description: Free, trusted mental health resources from Alexa Aringer, including crisis lines, ways to find a therapist, and self-help guides.
+# Change this date whenever you update the page's content
+last_updated: 2026-12-24
 weight: 10
 
 # Acknowledgment shown at the bottom of the page (Markdown allowed)
@@ -25,9 +29,9 @@ groups:
       - name: Trans Lifeline
         url: https://translifeline.org
         desc: Peer support hotline run by and for trans people.
-      - name: International Suicide Hotlines
-        url: http://www.suicide.org/international-suicide-hotlines.html
-        desc: Crisis lines outside the United States, listed by country.
+      - name: Find A Helpline
+        url: https://findahelpline.com
+        desc: Crisis and emotional support lines around the world, searchable by country and topic.
 
   - title: Finding Care & Treatment
     items:
@@ -148,9 +152,9 @@ groups:
 
   - title: Eating Disorders
     items:
-      - name: National Eating Disorders Association
-        url: https://www.nationaleatingdisorders.org
-        desc: Screening tools, information, and support options.
+      - name: National Alliance for Eating Disorders
+        url: https://www.allianceforeatingdisorders.com
+        desc: Free helpline staffed by licensed therapists at **866-662-1235** (weekdays, 9 a.m. to 7 p.m. Eastern), plus support groups and treatment referrals. For a crisis at any hour, call or text **988**.
       - name: Disordered Eating Self-Help (CCI)
         url: https://www.cci.health.wa.gov.au/Resources/Looking-After-Yourself/Disordered-Eating
         desc: Free CBT-based workbooks on disordered eating.

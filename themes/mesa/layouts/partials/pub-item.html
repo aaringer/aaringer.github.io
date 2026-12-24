@@ -4,7 +4,7 @@
 {{ $first := hasPrefix (trim $p.author " ") "**Aringer" }}
 {{/* Symposium talks: type starts with "symposium", or the venue starts with "In <Chair>..." */}}
 {{ $symp := or (hasPrefix $p.type "symposium") (hasPrefix (trim (replace $p.venue "*" "") " ") "In ") }}
-{{ $search := lower (replace (printf "%s %s %s %s" $p.title $p.author $p.venue (delimit ($p.tags | default slice) " ")) "*" "") }}
+{{ $search := lower (replace (printf "%s %s %s %s %s" $p.title $p.author $p.venue ($p.lay_summary | default "") (delimit ($p.tags | default slice) " ")) "*" "") }}
 <article class="pub-item{{ if .compact }} pub-compact{{ end }}" data-type="{{ $p.type }}" data-first="{{ if $first }}1{{ else }}0{{ end }}" data-symposium="{{ if $symp }}1{{ else }}0{{ end }}" data-search="{{ $search }}">
   <div class="pub-content-row">
     <div class="pub-main-content">
@@ -16,6 +16,7 @@
       <h3 class="pub-title">{{ $p.title }}</h3>
       {{ with $p.author }}<p class="pub-authors">{{ . | markdownify }}</p>{{ end }}
       {{ with $p.venue }}<p class="pub-venue">{{ . | markdownify }}</p>{{ end }}
+      {{ partial "lay-summary.html" $p }}
       {{ if and $p.tags (not .compact) }}
       <div class="tag-list">{{ range $p.tags }}<span class="tag">{{ . }}</span>{{ end }}</div>
       {{ end }}

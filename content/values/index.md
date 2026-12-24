@@ -1,6 +1,8 @@
 ---
 title: Values
 type: values
+# Shown in Google results and link previews
+description: The values that guide Alexa Aringer's work as a scientist, clinician, and mentor, from equity and rigor to humility and access.
 
 # values_lead is the big line above the cards; *asterisks* make a word gradient-italic,
 # like the home page tagline.
