@@ -9,6 +9,8 @@ marketing:
     twitter: ''
   analytics:
     google_analytics: ''
+    # Umami visitor stats (cloud.umami.is). Leave empty ('') to turn off.
+    umami_id: '8edf9108-e657-4023-9609-8de63b552f0d'
 
 # Site header
 header:

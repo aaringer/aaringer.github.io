@@ -29,3 +29,5 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ .Site.Params.marketing.analytics.google_analytics }}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ .Site.Params.marketing.analytics.google_analytics }}');</script>
 {{- end }}
+{{/* Umami: only on the published site, so local previews are never counted */}}
+{{ with .Site.Params.marketing.analytics.umami_id }}{{ if hugo.IsProduction }}<script defer src="https://cloud.umami.is/script.js" data-website-id="{{ . }}" data-domains="aaringer.github.io"></script>{{ end }}{{ end }}
