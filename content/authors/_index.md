@@ -6,4 +6,6 @@ cascade:
   _build:
     render: never
     list: always
+    # Only the resized web copies of photos are published, never the original files
+    publishResources: false
 ---

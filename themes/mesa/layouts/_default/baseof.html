@@ -25,6 +25,13 @@
       var toggle = document.getElementById('nav-toggle');
       var menu = document.getElementById('nav-menu');
 
+      // Light deterrent: no right-click menu or dragging on the portrait or research figure
+      document.querySelectorAll('.portrait-frame, .framework-wide').forEach(function (el) {
+        ['contextmenu', 'dragstart'].forEach(function (type) {
+          el.addEventListener(type, function (e) { e.preventDefault(); });
+        });
+      });
+
       // Mobile menu
       toggle.addEventListener('click', function () {
         var open = menu.classList.toggle('open');
