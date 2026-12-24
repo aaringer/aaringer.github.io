@@ -38,6 +38,11 @@ tagline: I study how *social drivers become biologically embedded* during pregna
 
 
 
+# Plain-language version of your bio: pops up from the "In plain language" button under it.
+# Delete this to remove the button.
+lay_bio: |
+  Alexa studies how stress during pregnancy and early life can affect the health of parents and their children. Stress from things like poverty and discrimination can leave a mark on the body. Alexa wants to learn how support from family and community can help protect against that harm. She is also training to be a therapist, and she helps students who are the first in their families to go to college find their way through school.
+
 # Role/position/tagline
 role:
   - PhD Student in Clinical and Developmental Psychology

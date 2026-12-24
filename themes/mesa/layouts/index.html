@@ -24,6 +24,23 @@
       </div>
 
 
+      {{/* "In plain language" button: opens a pop-up with a plain version of the bio
+           (`lay_bio` in the author profile). Closes with the X, Esc, or a click outside. */}}
+      {{ with $admin.Params.lay_bio }}
+      <button type="button" class="lay-summary lay-label lay-open" popovertarget="lay-bio" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.8h5"/></svg>In plain language</button>
+      <div class="lay-summary lay-popup" id="lay-bio" popover role="dialog" aria-labelledby="lay-bio-title">
+        <p class="lay-label" id="lay-bio-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.8h5"/></svg>In plain language</p>
+        <button type="button" class="lay-close" popovertarget="lay-bio" popovertargetaction="hide" aria-label="Close" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="lay-text">{{ . | markdownify }}</div>
+      </div>
+      <script>
+        // Make the pop-up as wide as the button (and the Connect card)
+        document.getElementById('lay-bio').addEventListener('beforetoggle', function () {
+          this.style.width = document.querySelector('.lay-open').offsetWidth + 'px';
+        });
+      </script>
+      {{ end }}
+
       {{/* Desktop: Connect sits under the bio */}}
       {{ partial "connect-card.html" (dict "admin" $admin "class" "connect-desktop") }}
     </div>
