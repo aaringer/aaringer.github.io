@@ -1,13 +1,13 @@
 {{/* First-gen sticker: an adobe arch window with a path winding toward the horizon,
-     ringed by "first-generation student · ask me anything".
+     ringed by "first-generation student".
      Links to the author email unless called with "link" false. */}}
 {{ $mail := "" }}
 {{ if ne .link false }}{{ with site.GetPage "authors/admin" }}{{ range .Params.profiles }}{{ if eq .icon "at-symbol" }}{{ $mail = .url }}{{ end }}{{ end }}{{ end }}{{ end }}
 {{ $id := .id | default "fg" }}
-{{ if $mail }}<a class="firstgen-badge" {{ partial "link-href.html" $mail }} aria-label="First-generation student. Ask me anything: email me">{{ else }}<span class="firstgen-badge" role="img" aria-label="First-generation student badge: ask me anything">{{ end }}
+{{ if $mail }}<a class="firstgen-badge" {{ partial "link-href.html" $mail }} aria-label="First-generation student: email me">{{ else }}<span class="firstgen-badge" role="img" aria-label="First-generation student badge">{{ end }}
   <svg viewBox="0 0 220 220" aria-hidden="true" focusable="false">
     <defs>
-      <path id="{{ $id }}-ring" d="M110,110 m-83,0 a83,83 0 1,1 166,0 a83,83 0 1,1 -166,0"/>
+      <path id="{{ $id }}-ring" d="M110,186 a76,76 0 1,1 0,-152 a76,76 0 1,1 0,152"/>
       <linearGradient id="{{ $id }}-rim" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stop-color="#9AD8D0"/>
         <stop offset="0.35" stop-color="#F3C9AC"/>
@@ -25,12 +25,13 @@
     <!-- sticker body with a fine gradient rim -->
     <circle cx="110" cy="110" r="107" fill="url(#{{ $id }}-rim)"/>
     <circle cx="110" cy="110" r="103.5" fill="#FCF8F3"/>
-    <circle cx="110" cy="110" r="68" fill="#EBE1EE"/>
+    <circle cx="110" cy="110" r="67" fill="#EBE1EE"/>
 
     <!-- ring text -->
     <text class="firstgen-ring-text">
-      <textPath textLength="521" lengthAdjust="spacing" href="#{{ $id }}-ring">&#160;&#160;FIRST-GENERATION STUDENT&#160;&#160;◆&#160;&#160;ASK ME ANYTHING&#160;&#160;◆</textPath>
+      <textPath startOffset="50%" text-anchor="middle" href="#{{ $id }}-ring">FIRST-GENERATION STUDENT</textPath>
     </text>
+    <path d="M110,178 l7,8 -7,8 -7,-8Z" fill="#1F9A94"/>
 
     <!-- arch window: dusk sky, mesas, and a turquoise path toward the horizon -->
     <g transform="translate(0 -4)">
