@@ -39,9 +39,21 @@ groups:
       - name: Psychology Today Therapist Finder
         url: https://www.psychologytoday.com/us/therapists
         desc: Search by location, insurance, specialty, and identity.
+      - name: GoodTherapy
+        url: https://www.goodtherapy.org/
+        desc: Directory of licensed therapists, searchable by location.
+      - name: Find an ACT Therapist (ACBS)
+        url: https://contextualscience.org/practitioner_directory
+        desc: Directory of practitioners from the Association for Contextual Behavioral Science, the professional home of Acceptance and Commitment Therapy (ACT).
+      - name: Open Path Psychotherapy Collective
+        url: https://openpathcollective.org/
+        desc: Nonprofit network of therapists offering lower-cost sessions, online or in person, after a one-time membership fee.
       - name: FindTreatment.gov (SAMHSA)
         url: https://findtreatment.gov
         desc: Confidential locator for mental health and substance use treatment in the U.S.
+      - name: Help for Mental Illnesses (NIMH)
+        url: https://www.nimh.nih.gov/health/find-help
+        desc: How to get immediate help, find a provider, and decide whether a provider is right for you. Also available in Spanish.
       - name: Psychotherapy (NAMI)
         url: https://www.nami.org/About-Mental-Illness/Treatments/Psychotherapy
         desc: An overview of the main types of talk therapy.
@@ -51,6 +63,9 @@ groups:
       - name: Cognitive Behavioral Therapy
         url: https://effectivechildtherapy.org/therapies/cognitive-behavioral-therapy/
         desc: What CBT is and what to expect in sessions.
+      - name: Psychological Treatments (APA Div. 12)
+        url: https://div12.org/treatments/
+        desc: List of psychological treatments and the research behind them.
 
   - title: General Mental Health
     items:
@@ -69,6 +84,18 @@ groups:
       - name: Child Mind Institute Topics A–Z
         url: https://childmind.org/topics-a-z/
         desc: Guides on children's and teens' mental health for families.
+
+  - title: Self-Help & Mindfulness
+    items:
+      - name: Self-Help Book Recommendations (ABCT)
+        url: https://www.abct.org/self-help-book-recommendations/
+        desc: Books you can browse by topic, age group, or type of therapy.
+      - name: UCLA Mindful
+        url: https://www.uclahealth.org/uclamindful
+        desc: Free guided meditations in English and Spanish, plus a free app.
+      - name: ACT in Context Podcast
+        url: https://contextualscience.org/act_in_context_the_acceptance_and_commitment_therapy_podcast
+        desc: An introduction to Acceptance and Commitment Therapy (ACT), from its history to how it is used in practice.
 
   - title: Anxiety & OCD
     items:

@@ -34,6 +34,11 @@ equity:
           - name: National Center for Faculty Development & Diversity
             url: https://www.ncfdd.org
             desc: Writing and productivity programs. Many universities offer free institutional memberships.
+      - title: Caring for Your Mental Health
+        items:
+          - name: Need to Heal Thyself? (gradPSYCH, 2012)
+            url: https://www.apa.org/gradpsych/2012/01/heal
+            desc: An American Psychological Association article on where graduate students with mental health concerns can turn.
 
   - title: BIPOC Students
     intro: |
@@ -158,6 +163,12 @@ groups:
       - name: Society for Research in Child Development
         url: https://www.srcd.org
         desc: Conferences, student awards, and policy fellowships in developmental science.
+
+  - title: Internship & Postdoc
+    items:
+      - name: SSCP Internship and Postdoctoral Guides (PDF)
+        url: /uploads/handouts/sscp-internship-postdoc-guides.pdf
+        desc: Five guides from the [Society for a Science of Clinical Psychology](https://www.sscpweb.org/students) in one PDF. They cover applying to internship, the internship site and student perspectives, internship as a research-oriented student, and research-oriented postdoctoral fellowships. The deadlines listed are for the 2024 Match, so check [APPIC](https://www.appic.org) for current dates.
 ---
 
-Grad school comes with its own set of unwritten rules. This page collects resources for current graduate students, covering funding, research and writing tools, and professional development. The [**Equity & Access**](#equity-title) section gathers support for first-generation, BIPOC, low-income, international, undocumented, LGBTQ+, and disabled students.
+Grad school comes with its own set of unwritten rules. This page collects resources for current graduate students, covering funding, research and writing tools, professional development, and internship and postdoc applications. The [**Equity & Access**](#equity-title) section gathers support for first-generation, BIPOC, low-income, international, undocumented, LGBTQ+, and disabled students.
