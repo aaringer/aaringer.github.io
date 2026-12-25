@@ -153,6 +153,27 @@
       if (!frame.src) frame.src = frame.dataset.src;
       box.showPopover();
     });
+    // After someone submits, show the thank-you message for a few seconds, then close
+    var closeAfter = 6;  // seconds
+    var sent = false, timer;
+    window.addEventListener('message', function (e) {
+      var frame = box.querySelector('iframe');
+      if (e.origin !== 'https://tally.so' || e.source !== frame.contentWindow) return;
+      if (typeof e.data !== 'string' || e.data.indexOf('Tally.FormSubmitted') < 0) return;
+      sent = true;
+      clearTimeout(timer);
+      timer = setTimeout(function () { box.hidePopover(); }, closeAfter * 1000);
+    });
+    // Closed after submitting: put back an empty form for next time
+    box.addEventListener('toggle', function (e) {
+      if (e.newState !== 'closed') return;
+      clearTimeout(timer);
+      if (!sent) return;
+      sent = false;
+      var frame = box.querySelector('iframe'), fresh = frame.cloneNode(false);
+      fresh.removeAttribute('src');
+      frame.replaceWith(fresh);
+    });
   });
   (function () {
     var btn = document.getElementById('accordion-all');
