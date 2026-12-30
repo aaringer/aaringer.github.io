@@ -36,6 +36,19 @@ tagline: I study how *social drivers become biologically embedded* during pregna
 #I study how *stress becomes biologically embedded*, and how *resilience takes root*, across development and generations.
 #I study how *social drivers get under the skin* during pregnancy and early life, and what helps *resilience take root* across generations.
 
+# Your bio for a broader audience: pops up from the "My bio for a broader audience" button under it.
+# Delete this to remove the button.
+lay_bio: |
+  Alexa Aringer is a Clinical and Developmental Psychology Ph.D. student and NSF Graduate Research Fellow in the [ORCHIDS Lab](https://blogs.uoregon.edu/orchids/) at the University of Oregon, where she is advised by Dr. Sheila E. Crowell.
+
+  **Health inequities can begin before birth.** Stress related to poverty, discrimination, and other social conditions can affect how children develop, with consequences for health that may carry across generations. Alexa’s research explores how these experiences shape health during pregnancy and early childhood, and how *supportive families and communities* can help protect against their effects. Using long-term studies, she examines biological signs of stress, inflammation, sleep, and changes in gene activity to better understand how stress affects emotional development across generations and where early support can make a difference. Her work is supported by the National Science Foundation, and her research on prenatal stress and newborn health has been presented at national conferences.
+
+  Alexa’s clinical background is rooted in **community mental health** in Southern California, where she worked as a peer support specialist on a team serving youth and families. She is currently completing clinical training at the UO Psychology Clinic. Across her research and clinical work, she aims to reduce barriers to mental health care by building on the strengths of individuals, families, and communities. She is especially interested in bringing together families, researchers, health care providers, and community organizations to make care more accessible.
+
+  Alexa is also committed to **opening doors in higher education for first-generation and underrepresented students**. She mentors undergraduate researchers, serves as Co-Communications Chair of Community for Minorities in STEM at UO, and develops free resources to help students navigate the less visible expectations of graduate school.
+
+  Before graduate school, Alexa worked as a Lab Manager and Site Project Coordinator with Dr. Stacey N. Doan at the Berger Institute at Claremont McKenna College. She coordinated biological health assessments for Project STRIVE, an NIMH-funded, multisite prevention study involving Black, Latinx, and Asian American high school students. The study was led by Dr. Anna S. Lau in collaboration with Drs. Stacey N. Doan, Joey Fung, and Farzana T. Adjah. She previously worked as a Research Coordinator with Dr. Tuppett M. Yates at UC Riverside. Alexa began her education at Riverside City College and earned her B.S. in Psychology, *magna cum laude* and Phi Beta Kappa, from UC Riverside.
+
 # Role/position/tagline
 role:
   - PhD Student in Clinical and Developmental Psychology
@@ -84,7 +97,7 @@ interests:
 # A short version for a broader audience: pops up from the button in the Interests card. Delete to remove it.
 # Formatting in pop-ups: **bold**, *italics*, [link](https://...), a blank line for a new paragraph, <br> for a line break.
 lay_interests: |
-I’m interested in how our social environments shape health and development, beginning before birth and continuing across generations.
+  I’m interested in how our social environments shape health and development, beginning before birth and continuing across generations.
 
   **What I study:** How social conditions, such as poverty, discrimination, and chronic stress, affect parents during pregnancy and early childhood, and how these experiences can influence children's biological, emotional, and mental health over time.
 
@@ -122,18 +135,3 @@ Alexa Aringer is a Clinical and Developmental Psychology Ph.D. student and NSF G
 Her clinical roots are in **community mental health** in Southern California, where she worked as a peer support specialist on an interdisciplinary care team serving youth and families. She is now completing clinical training at the UO Psychology Clinic. Across research and practice, her goal is to address health inequities at the individual, family, and community levels from a **strengths-based perspective**: partnering with families, centering community knowledge, and connecting academic medicine, behavioral health, and community systems so that *families face fewer barriers to care*.
 
 Alexa is committed to **opening doors in academia for first-generation and underrepresented students**. She mentors undergraduate researchers, serves as Co-Communications Chair of Community for Minorities in STEM at UO, and creates open resources to help students navigate the hidden curriculum of graduate school. Before graduate school, she was Lab Manager and Site Project Coordinator with Dr. Stacey N. Doan at the Berger Institute, Claremont McKenna College. There, she coordinated the biological health assessment arm of Project STRIVE, an NIMH-funded R37 multisite prevention trial with Black, Latinx, and Asian American high school students, led by Dr. Anna S. Lau with Drs. Stacey N. Doan, Joey Fung, and Farzana T. Adjah. At UC Riverside, she was a Research Coordinator with Dr. Tuppett M. Yates. She began at Riverside City College and earned her B.S. in Psychology, *magna cum laude* and Phi Beta Kappa, from UC Riverside.
-
-
-# Your bio for a broader audience: pops up from the "My bio for a broader audience" button under it.
-# Delete this to remove the button.
-lay_bio: |
-  Alexa Aringer is a Clinical and Developmental Psychology Ph.D. student and NSF Graduate Research Fellow in the [ORCHIDS Lab](https://blogs.uoregon.edu/orchids/) at the University of Oregon, where she is advised by Dr. Sheila E. Crowell.
-
-  **Health inequities can begin before birth.** Stress related to poverty, discrimination, and other social conditions can affect how children develop, with consequences for health that may carry across generations. Alexa’s research explores how these experiences shape health during pregnancy and early childhood, and how *supportive families and communities* can help protect against their effects. Using long-term studies, she examines biological signs of stress, inflammation, sleep, and changes in gene activity to better understand how stress affects emotional development across generations and where early support can make a difference. Her work is supported by the National Science Foundation, and her research on prenatal stress and newborn health has been presented at national conferences.
-
-  Alexa’s clinical background is rooted in **community mental health** in Southern California, where she worked as a peer support specialist on a team serving youth and families. She is currently completing clinical training at the UO Psychology Clinic. Across her research and clinical work, she aims to reduce barriers to mental health care by building on the strengths of individuals, families, and communities. She is especially interested in bringing together families, researchers, health care providers, and community organizations to make care more accessible.
-
-  Alexa is also committed to **opening doors in higher education for first-generation and underrepresented students**. She mentors undergraduate researchers, serves as Co-Communications Chair of Community for Minorities in STEM at UO, and develops free resources to help students navigate the less visible expectations of graduate school.
-
-  Before graduate school, Alexa worked as a Lab Manager and Site Project Coordinator with Dr. Stacey N. Doan at the Berger Institute at Claremont McKenna College. She coordinated biological health assessments for Project STRIVE, an NIMH-funded, multisite prevention study involving Black, Latinx, and Asian American high school students. The study was led by Dr. Anna S. Lau in collaboration with Drs. Stacey N. Doan, Joey Fung, and Farzana T. Adjah. She previously worked as a Research Coordinator with Dr. Tuppett M. Yates at UC Riverside. Alexa began her education at Riverside City College and earned her B.S. in Psychology, *magna cum laude* and Phi Beta Kappa, from UC Riverside.
-

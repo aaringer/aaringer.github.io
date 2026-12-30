@@ -18,3 +18,6 @@ resources/
 
 # Hugo lock file
 .hugo_build.lock
+
+# Temporary files Word makes while a document is open
+~$*
