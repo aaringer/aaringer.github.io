@@ -89,13 +89,13 @@ profiles:
 #   position: which part of the photo to show, across then down (50% 50% is the middle)
 #   background: which Values card background to use, 1 to 6
 connect_photos:
-  - photo: ""
-    alt: ""
-    position: 50% 50%
+  - photo: connect-dog.jpg
+    alt: Happy brown and white dog on a mossy forest trail
+    position: 45% 80%
     background: 1
-  - photo: ""
-    alt: ""
-    position: 50% 50%
+  - photo: connect-yucca.jpg
+    alt: Yucca plant on white sand dunes under a deep blue sky
+    position: 50% 55%
     background: 3
 
 interests:

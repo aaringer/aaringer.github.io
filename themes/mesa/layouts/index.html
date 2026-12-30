@@ -56,7 +56,7 @@
           {{ range . }}<li>{{ . }}</li>{{ end }}
         </ul>
         {{/* Small button and pop-up (`lay_interests` in the author profile) */}}
-        {{ with $admin.Params.lay_interests }}{{ partial "lay-popup.html" (dict "id" "lay-interests" "label" "For a broader audience" "heading" "My interests" "text" . "compact" true) }}{{ end }}
+        {{ with $admin.Params.lay_interests }}{{ partial "lay-popup.html" (dict "id" "lay-interests" "label" "For a broader audience" "text" . "compact" true) }}{{ end }}
       </div>
       {{ end }}
 

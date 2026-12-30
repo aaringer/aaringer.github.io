@@ -732,6 +732,16 @@ hr {
 .connect-photo img { object-fit: cover; }
 .connect-art { background: var(--art) center / cover no-repeat, linear-gradient(180deg, #F6EEE3, #EFD9C6); }
 .connect-desktop { margin-top: 2.4rem; }
+.card-connect { display: flex; flex-direction: column; justify-content: center; }
+/* Computers: the Connect row and the Education card stretch so their bottoms line up.
+   (On narrower windows the side column follows you as you scroll and ends level with Connect.) */
+@media (min-width: 1190px) {
+  .about-bio > p:last-child { margin-bottom: 0; }
+  .about-grid { align-items: stretch; }
+  .about-main { display: flex; flex-direction: column; }
+  .connect-desktop { flex: 1; }
+  .about-aside .card-dusk { flex: 1; }
+}
 .connect-mobile { display: none; }
 /* Phones and small laptops: no room beside the card, so the frames sit side by side under it */
 @media (max-width: 600px), (min-width: 961px) and (max-width: 1140px) {
