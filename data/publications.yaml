@@ -40,7 +40,7 @@ publications:
     year: 8888
     type: "article-journal"
     venue: "*Journal of Pediatrics*"
-    lay_summary: "Cortisol is a hormone the body makes in response to stress, and it builds up in hair over time. This study asks whether the cortisol in a pregnant person's hair is linked to their baby's health at birth. It also asks whether feeling supported by other people changes that link."
+    lay_summary: ""
     tags: []
     featured: true
     doi: ""
@@ -58,7 +58,7 @@ publications:
     year: 7777
     type: "article-journal"
     venue: ""
-    lay_summary: "Stress can happen at any point in life, from childhood through pregnancy. This study asks whether the timing of stress matters for levels of cortisol, a stress hormone, during pregnancy and after birth. Knowing which times matter most could show when support would help the most."
+    lay_summary: ""
     tags: []
     featured: false
     doi: ""
@@ -94,7 +94,7 @@ publications:
     year: 9998
     type: "article-journal"
     venue: "*American Journal of Orthopsychiatry*"
-    lay_summary: "Some people handle hard situations by pushing themselves to work harder and harder. Researchers call this John Henryism, after the folk hero who worked himself to death. This study tests whether a survey about this way of coping works well for high-achieving Black, Asian American and Pacific Islander, and Latine teens, so that future research on their health can rely on it."
+    lay_summary: ""
     tags: [John Henryism, Psychometrics, Adolescent Mental Health, Cultural Psychology, Measurement Validation]
     featured: false
     doi: ""
@@ -112,7 +112,7 @@ publications:
     year: 2026
     type: "article-journal"
     venue: "*Infant Behavior and Development*"
-    lay_summary: "Sleep helps newborns' brains and bodies grow, but it is hard to study at home. In this study, 39 newborns wore a smart sock that tracked their sleep for two weeks. Deep sleep went up each week while daytime sleep went down, and the sock was a workable way to follow how sleep changes in the first weeks of life."
+    lay_summary: "This study explored whether the Owlet Dream Sock, a wearable baby monitor, could be used to track newborns' sleep patterns at home. Researchers followed 39 newborns over 14 days, measuring how much time they spent awake, in light sleep, and in deep sleep. They found that as babies got older, they spent more time in deep sleep and experienced more complete sleep cycles, while daytime sleep decreased. Parents generally followed the monitoring instructions, although first-time parents had more difficulty keeping up with the protocol. Overall, the study suggests that the Owlet Dream Sock may be a useful tool for researchers to track how newborn sleep develops naturally at home. This could help future research better understand how early sleep patterns relate to children's health and development."
     tags: [Infant Sleep, Wearables, Ecological Monitoring, Developmental Psychophysiology]
     featured: false
     doi: "10.1016/j.infbeh.2026.102200"
@@ -130,7 +130,7 @@ publications:
     year: 2026
     type: "article-journal"
     venue: "*Journal of Prevention and Health Promotion*"
-    lay_summary: "Some students of color work very hard to succeed despite stress and barriers, and that effort may carry hidden costs for their mental health. Across two studies of high-achieving Black and Latine high schoolers, emotion suppression consistently predicted depression symptoms, even though pressure to achieve was not linked to depression in the first study. Hiding emotions to stay on track may take a toll, so supports that help students express emotions could matter."
+    lay_summary: "This paper examines how high-achieving Black and Latine adolescents cope with the pressures of succeeding in school while navigating racism, discrimination, and other barriers. Researchers explored whether strategies like hiding emotions, avoiding vulnerability, pushing through challenges, and putting others' needs before their own were related to mental health. Across two studies, they found that adolescents who were more likely to suppress their emotions or avoid difficult feelings also tended to report more symptoms of depression. Importantly, simply having strong academic ambitions or feeling pressure to succeed was not consistently linked to worse mental health; the emotional costs appeared more closely tied to how young people managed stress and vulnerability. The findings suggest that perseverance and self-control can be valuable, but relying too heavily on suppressing emotions may come at a psychological cost. The authors emphasize the importance of helping young people develop flexible coping strategies that allow them to pursue success while also recognizing and expressing their emotions."
     tags: [Adolescent Development, Health Equity, High-Effort Coping, Minority Youth, Prevention Science]
     featured: true
     doi: "10.1177/26320770261463552"
@@ -148,7 +148,7 @@ publications:
     year: 2024
     type: "article-journal"
     venue: "*Journal of Racial and Ethnic Health Disparities*"
-    lay_summary: "Long-term stress can cause wear and tear on the body, including the heart, hormones, and metabolism. In a study of 150 college students, those with more wear and tear tended to have more depression symptoms a year and a half later, even after counting the symptoms they started with. This link was found in men but not women, and it was strongest for Black men."
+    lay_summary: "Long-term stress can cause wear and tear on the body, including the heart, hormones, and metabolism. In a study of 150 college students, we examined whether the effects of long-term stress on the body were related to depression in Black and White college students. Researchers measured signs of stress in the body, such as changes in heart, hormone, and immune functioning, and followed students over approximately a year and a half. They found that students with more signs of accumulated stress in their bodies tended to report more depressive symptoms over time. This relationship was especially noticeable among male students and Black students, particularly Black men. Interestingly, Black students reported more depressive symptoms than White students, even though the two groups did not differ in their overall levels of physical stress. These findings suggest that the effects of ongoing stress on the body may contribute to depression, and that social experiences and inequalities may help explain why some groups are more affected than others."
     abstract: ""
     tags: [Allostatic load, Weathering Hypothesis, Depressive symptoms, Longitudinal study, Young adult mental health]
     featured: false
@@ -167,7 +167,7 @@ publications:
     year: 2024
     type: "article-journal"
     venue: "*Psychological Medicine*"
-    lay_summary: "Many teens had more trauma-related stress during COVID-19, but it did not affect everyone the same way. This study followed 225 young people and their caregivers from childhood into the pandemic. Teens whose heart rhythms showed a more sensitive nervous system had the least stress when home felt secure, and the most stress when it did not."
+    lay_summary: "This study looked at how family relationships and children’s stress responses influenced their mental health during the COVID-19 pandemic. Researchers followed 225 children and their caregivers over several years, examining children’s physical stress regulation, relationships with caregivers, and experiences of trauma-related symptoms. Overall, adolescents experienced more trauma-related symptoms during the pandemic than before it. However, adolescents who were more physically sensitive to stress seemed to do especially well when they had supportive, secure relationships with their caregivers. When these same adolescents had less supportive caregivers or caregivers experiencing more emotional difficulties, they experienced more symptoms. These findings suggest that some children may be especially sensitive to their environments, meaning supportive relationships can help them thrive, while stressful relationships may make them more vulnerable."
     abstract: ""
     tags: [adolescence, caregiving, COVID-19, diathesis stress/dual risk, differential susceptibility/biological sensitivity to context, post-traumatic stress, psychophysiology]
     featured: false
