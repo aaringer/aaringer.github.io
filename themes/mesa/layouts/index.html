@@ -25,7 +25,7 @@
 
 
       {{/* Button and pop-up with a short bio (`lay_bio` in the author profile) */}}
-      {{ with $admin.Params.lay_bio }}{{ partial "lay-popup.html" (dict "id" "lay-bio" "label" "My bio for a broader audience" "text" .) }}{{ end }}
+      {{ with $admin.Params.lay_bio }}{{ partial "lay-popup.html" (dict "id" "lay-bio" "label" "Alexa’s bio for a broader audience" "text" .) }}{{ end }}
 
       {{/* Desktop: Connect sits under the bio */}}
       {{ partial "connect-card.html" (dict "admin" $admin "class" "connect-desktop") }}
@@ -69,6 +69,7 @@
           <p class="edu-degree">{{ .area }}</p>
           <p class="edu-institution">{{ .institution }}</p>
           {{ with .date_start }}<p class="edu-dates">{{ dateFormat "2006" . }}{{ with $edu.date_end }} – {{ dateFormat "2006" . }}{{ else }} – present{{ end }}</p>{{ end }}
+          {{ with .honors }}<p class="edu-honors">{{ . | markdownify }}</p>{{ end }}
         </div>
         {{ end }}
       </div>
@@ -96,7 +97,7 @@
       <h2 class="section-title">Featured Research</h2>
     </div>
     <div class="pub-list pub-list-featured">
-      {{ range $i, $p := (sort $featured "year" "desc") }}
+      {{ range (sort $featured "year" "desc") }}
       <article class="pub-item">
         <div class="pub-meta">
           <span class="pub-date">{{ (partial "pub-status.html" (dict "year" .year "kind" "pub")) | default .year }}</span>
@@ -105,11 +106,7 @@
         <h3 class="pub-title">{{ .title }}</h3>
         {{ with .author }}<p class="pub-authors">{{ . | markdownify }}</p>{{ end }}
         {{ with .venue }}<p class="pub-venue">{{ . | markdownify }}</p>{{ end }}
-        {{/* Summary opens as a pop-up here; the Research page shows it in a box (lay-summary.html) */}}
-        {{ with .lay_summary }}
-        {{ $note := "" }}{{ if in (slice 9998 8888 7777) (int $p.year) }}{{ $note = "Not yet published. Details may change after peer review." }}{{ end }}
-        {{ partial "lay-popup.html" (dict "id" (printf "lay-paper-%d" $i) "label" "Summary for a broader audience" "heading" $p.title "text" . "note" $note "compact" true) }}
-        {{ end }}
+        {{ partial "lay-summary.html" . }}
         {{ if .tags }}
         <div class="tag-list">
           {{ range .tags }}<span class="tag">{{ . }}</span>{{ end }}

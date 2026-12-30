@@ -36,7 +36,7 @@ tagline: I study how *social drivers become biologically embedded* during pregna
 #I study how *stress becomes biologically embedded*, and how *resilience takes root*, across development and generations.
 #I study how *social drivers get under the skin* during pregnancy and early life, and what helps *resilience take root* across generations.
 
-# Your bio for a broader audience: pops up from the "My bio for a broader audience" button under it.
+# Your bio for a broader audience: pops up from the "Alexa’s bio for a broader audience" button under it.
 # Delete this to remove the button.
 lay_bio: |
   Alexa Aringer is a Clinical and Developmental Psychology Ph.D. student and NSF Graduate Research Fellow in the [ORCHIDS Lab](https://blogs.uoregon.edu/orchids/) at the University of Oregon, where she is advised by Dr. Sheila E. Crowell.
@@ -47,7 +47,7 @@ lay_bio: |
 
   Alexa is also committed to **opening doors in higher education for first-generation and underrepresented students**. She mentors undergraduate researchers, serves as Co-Communications Chair of Community for Minorities in STEM at UO, and develops free resources to help students navigate the less visible expectations of graduate school.
 
-  Before graduate school, Alexa worked as a Lab Manager and Site Project Coordinator with Dr. Stacey N. Doan at the Berger Institute at Claremont McKenna College. She coordinated biological health assessments for Project STRIVE, an NIMH-funded, multisite prevention study involving Black, Latinx, and Asian American high school students. The study was led by Dr. Anna S. Lau in collaboration with Drs. Stacey N. Doan, Joey Fung, and Farzana T. Adjah. She previously worked as a Research Coordinator with Dr. Tuppett M. Yates at UC Riverside. Alexa began her education at Riverside City College and earned her B.S. in Psychology, *magna cum laude* and Phi Beta Kappa, from UC Riverside.
+  Before graduate school, Alexa worked as a Lab Manager and Site Project Coordinator with Dr. Stacey N. Doan at the Berger Institute at Claremont McKenna College. She coordinated biological health assessments for Project STRIVE, an NIMH-funded, multisite prevention study involving Black, Latinx, and Asian American high school students. The study was led by Dr. Anna S. Lau in collaboration with Drs. Stacey N. Doan, Joey Fung, and Farzana T. Adjah. She previously worked as a Research Coordinator with Dr. Tuppett M. Yates at UC Riverside. Alexa began her education at Riverside City College and earned her B.S. in Psychology from UC Riverside.
 
 # Role/position/tagline
 role:
@@ -82,6 +82,21 @@ profiles:
     url: https://x.com/AlexaAringer
 
 
+# The two picture frames beside the Connect card (left, then right).
+# To use your own picture: put a .jpg or .png in this folder and type its file name after `photo:`,
+# e.g. photo: dog.jpg. Leave `photo:` empty to show a watercolor background instead.
+#   alt: a few words describing the photo, for people using screen readers
+#   position: which part of the photo to show, across then down (50% 50% is the middle)
+#   background: which Values card background to use, 1 to 6
+connect_photos:
+  - photo: ""
+    alt: ""
+    position: 50% 50%
+    background: 1
+  - photo: ""
+    alt: ""
+    position: 50% 50%
+    background: 3
 
 interests:
 
@@ -119,6 +134,7 @@ education:
     institution: University of California, Riverside
     date_start: 2018-09-01
     date_end: 2020-05-31
+    honors: Magna cum laude, Phi Beta Kappa   # shown under the dates in the Education card
     summary: |
       Graduated magna cum laude.
       Honors thesis mentored by Dr. Jimmy Calanchini.
@@ -134,4 +150,4 @@ Alexa Aringer is a Clinical and Developmental Psychology Ph.D. student and NSF G
 
 Her clinical roots are in **community mental health** in Southern California, where she worked as a peer support specialist on an interdisciplinary care team serving youth and families. She is now completing clinical training at the UO Psychology Clinic. Across research and practice, her goal is to address health inequities at the individual, family, and community levels from a **strengths-based perspective**: partnering with families, centering community knowledge, and connecting academic medicine, behavioral health, and community systems so that *families face fewer barriers to care*.
 
-Alexa is committed to **opening doors in academia for first-generation and underrepresented students**. She mentors undergraduate researchers, serves as Co-Communications Chair of Community for Minorities in STEM at UO, and creates open resources to help students navigate the hidden curriculum of graduate school. Before graduate school, she was Lab Manager and Site Project Coordinator with Dr. Stacey N. Doan at the Berger Institute, Claremont McKenna College. There, she coordinated the biological health assessment arm of Project STRIVE, an NIMH-funded R37 multisite prevention trial with Black, Latinx, and Asian American high school students, led by Dr. Anna S. Lau with Drs. Stacey N. Doan, Joey Fung, and Farzana T. Adjah. At UC Riverside, she was a Research Coordinator with Dr. Tuppett M. Yates. She began at Riverside City College and earned her B.S. in Psychology, *magna cum laude* and Phi Beta Kappa, from UC Riverside.
+Alexa is committed to **opening doors in academia for first-generation and underrepresented students**. She mentors undergraduate researchers, serves as Co-Communications Chair of Community for Minorities in STEM at UO, and creates open resources to help students navigate the hidden curriculum of graduate school. Before graduate school, she was Lab Manager and Site Project Coordinator with Dr. Stacey N. Doan at the Berger Institute, Claremont McKenna College. There, she coordinated the biological health assessment arm of Project STRIVE, an NIMH-funded R37 multisite prevention trial with Black, Latinx, and Asian American high school students, led by Dr. Anna S. Lau with Drs. Stacey N. Doan, Joey Fung, and Farzana T. Adjah. At UC Riverside, she was a Research Coordinator with Dr. Tuppett M. Yates. She began at Riverside City College and earned her B.S. in Psychology from UC Riverside.

@@ -1,9 +1,12 @@
 {{/* Connect card. E-mail, Google Scholar and the CV get large pill buttons on top;
-     every other profile is a small round icon underneath. */}}
+     every other profile is a small round icon underneath.
+     A picture frame sits on each side (connect-photo.html). */}}
 {{ $admin := .admin }}
 {{ with $admin.Params.profiles }}
 {{ $featured := slice "at-symbol" "academicons/google-scholar" }}
-<div class="info-card card-sand card-connect {{ $.class }}" data-reveal>
+<div class="connect-row {{ $.class }}">
+{{ partial "connect-photo.html" (dict "admin" $admin "n" 0) }}
+<div class="info-card card-sand card-connect" data-reveal>
   <h2 class="info-card-title">Connect</h2>
   <div class="connect-primary">
     {{ range . }}{{ if in $featured .icon }}
@@ -31,5 +34,7 @@
     </a>
     {{ end }}{{ end }}
   </div>
+</div>
+{{ partial "connect-photo.html" (dict "admin" $admin "n" 1) }}
 </div>
 {{ end }}

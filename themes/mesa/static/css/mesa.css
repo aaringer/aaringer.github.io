@@ -706,8 +706,38 @@ hr {
   box-shadow: var(--shadow);
 }
 .connect-pill:hover .connect-pill-icon { transform: rotate(-12deg); background: var(--turq-light); color: var(--plum-deep); }
+/* Connect card with a picture frame on each side */
+.connect-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 1.1rem;
+}
+.card-connect { padding: 1.1rem 1.3rem 1.2rem; }
+.card-connect .info-card-title { font-size: 1.35rem; margin-bottom: 0.75rem; }
+.connect-photo {
+  position: relative;
+  min-height: 150px;
+  padding: 7px;
+  border-radius: var(--radius);
+  background: var(--sand-50);
+  box-shadow: var(--shadow);
+}
+.connect-photo > * {
+  position: absolute;
+  inset: 7px;
+  width: calc(100% - 14px);
+  height: calc(100% - 14px);
+  border-radius: calc(var(--radius) - 6px);
+}
+.connect-photo img { object-fit: cover; }
+.connect-art { background: var(--art) center / cover no-repeat, linear-gradient(180deg, #F6EEE3, #EFD9C6); }
 .connect-desktop { margin-top: 2.4rem; }
 .connect-mobile { display: none; }
+/* Phones and small laptops: no room beside the card, so the frames sit side by side under it */
+@media (max-width: 600px), (min-width: 961px) and (max-width: 1140px) {
+  .connect-row { grid-template-columns: 1fr 1fr; }
+  .connect-row .card-connect { grid-column: 1 / -1; order: -1; }
+}
 
 .info-list {
   list-style: none;
@@ -736,6 +766,7 @@ hr {
 .edu-degree { font-family: var(--font-display); font-weight: 500; font-size: 1.02rem; line-height: 1.35; }
 .edu-institution { font-size: 0.95rem; opacity: 0.9; }
 .edu-dates { font-family: var(--font-display); font-size: 0.78rem; letter-spacing: 0.14em; color: var(--turq-light); margin-top: 0.2rem !important; }
+.edu-honors { font-size: 0.95rem; font-style: italic; color: var(--peach); margin-top: 0.3rem !important; }
 
 
 /* ---------- 7. Buttons and social links ---------- */
@@ -822,7 +853,7 @@ hr {
 /* ---------- 8. Section headings and Zia dividers ---------- */
 /* Research figure: the picture on wide screens, stacked text on small ones */
 .section-framework { padding: clamp(0.5rem, 2vw, 1.5rem) 0 clamp(2rem, 4vw, 3rem); }
-.framework-wide { display: block; width: 100%; height: auto; }
+.framework-wide { display: block; width: min(100%, 1080px); height: auto; margin: 0 auto; }   /* 1080px sets the figure size on computers */
 .framework-small { display: none; }
 .framework-c1 { --level: var(--plum); }
 .framework-c2 { --level: var(--adobe-deep); }
@@ -1222,6 +1253,7 @@ hr {
 .research-toc { display: grid; gap: 0.2rem; }
 .research-toc ul { list-style: none; margin: 0 0 0.7rem; padding: 0 0 0 0.9rem; border-left: 1px solid var(--sand-300); }
 .research-toc a {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1240,8 +1272,8 @@ hr {
   content: "";
   width: 6px;
   height: 6px;
-  margin-left: -1.32rem;
-  margin-right: 0.35rem;
+  position: absolute;
+  left: -0.77rem;
   background: var(--turq);
   transform: rotate(45deg);
   flex: none;
@@ -2056,7 +2088,7 @@ html { scrollbar-color: var(--mauve) var(--sand-100); }
   .portrait-frame { max-width: 220px; }
   .about-main { grid-column: 1 / -1; margin-bottom: 1.2rem; }
   .connect-desktop { display: none; }
-  .connect-mobile { display: block; grid-column: 1 / -1; }
+  .connect-mobile { display: grid; grid-column: 1 / -1; }
   .clinical-layout { grid-template-columns: 1fr; }
   /* Tablet header: keep the name on one line next to the menu */
   .brand-name { font-size: 1.4rem; white-space: nowrap; }
@@ -2173,6 +2205,9 @@ html { scrollbar-color: var(--mauve) var(--sand-100); }
   .footer-social .social-link svg { width: 13px; height: 13px; }
   .footer-bottom { padding-top: 0.8rem; }
   .footer-copy { font-size: 0.7rem; }
+  /* Connect: all the small icons on one row */
+  .card-connect .social-links { gap: 0.35rem; }
+  .card-connect .social-link { width: 36px; height: 36px; }
   /* smaller photos */
   .portrait-frame { max-width: 180px; }
   .clinical-aside { max-width: 220px; }
@@ -2589,7 +2624,7 @@ html { scrollbar-color: var(--mauve) var(--sand-100); }
 .lay-summary.lay-open-compact { width: fit-content; max-width: 100%; margin: 0.9rem 0 0.3rem; padding: 0.6rem 1.1rem; font-size: 0.8rem; box-shadow: none; }
 .lay-popup .lay-heading { margin-bottom: 0.6rem; font-family: var(--font-display); font-size: 1.12rem; font-weight: 500; line-height: 1.4; color: var(--ink); }
 .info-card .lay-open-compact { margin: 1.2rem auto 0; background: var(--sand-50); }
-.section-framework .lay-open { max-width: 643px; margin: 2rem auto 0; }
+.section-framework .lay-open { max-width: 540px; margin: 1.6rem auto 0; padding: 0.8rem 1.1rem; font-size: clamp(0.78rem, 3.4vw, 0.88rem); }
 .lay-popup + script + .connect-desktop { margin-top: 1.4rem; }
 .lay-summary.lay-popup {
   position: fixed;

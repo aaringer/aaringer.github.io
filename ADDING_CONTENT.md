@@ -169,7 +169,7 @@ The image will appear as a ~130px thumbnail on the right side of the entry.
 | `year` | Four-digit year; controls which year group the entry appears under |
 | `type` | Entry type — determines the badge shown (see tables above) |
 | `venue` | Journal or conference name; wrap in `*asterisks*` to italicize |
-| `lay_summary` | 2–3 sentences for non-academic readers (about 8th-grade level); shown in the "For a broader audience" box. Leave out for no box |
+| `lay_summary` | 2–3 sentences for non-academic readers (about 8th-grade level); pops up from the "Summary for a broader audience" button. Leave empty for no button |
 | `abstract` | Optional abstract text |
 | `tags` | List of keyword tags shown as small badges |
 | `featured` | `true` to show on the homepage Featured section (publications only) |

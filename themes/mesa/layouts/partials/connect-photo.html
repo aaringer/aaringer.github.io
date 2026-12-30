@@ -1,0 +1,21 @@
+{{/* One picture frame beside the Connect card. Call with (dict "admin" $admin "n" 0 or 1).
+     Set in `connect_photos` in the author profile: a photo from that folder, or a watercolor
+     background from the Values cards (1 to 6) when no photo is named or found. */}}
+{{ $set := dict }}
+{{ with .admin.Params.connect_photos }}{{ if gt (len .) $.n }}{{ $set = index . $.n }}{{ end }}{{ end }}
+{{ $bg := $set.background | default (add .n 1) }}
+{{ $photo := false }}
+{{ with $set.photo }}
+  {{ if in (slice ".jpg" ".jpeg" ".png" ".webp") (lower (path.Ext .)) }}
+    {{ $photo = $.admin.Resources.Get . }}
+    {{ if not $photo }}{{ warnf "Connect card photo %q was not found in content/authors/admin/" . }}{{ end }}
+  {{ else }}{{ warnf "Connect card photo %q must be a .jpg, .png or .webp file" . }}{{ end }}
+{{ end }}
+<div class="connect-photo" data-reveal>
+  {{ if $photo }}
+  {{ $img := ($photo.Filter images.AutoOrient).Fit "800x800 webp q82" }}
+  <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $set.alt }}" loading="lazy" style="object-position: {{ $set.position | default "50% 50%" | safeCSS }}">
+  {{ else }}
+  <div class="connect-art" aria-hidden="true" style="--art: url({{ printf "images/mesa-value-%v.svg" $bg | relURL }}?v={{ now.Unix }});"></div>
+  {{ end }}
+</div>
