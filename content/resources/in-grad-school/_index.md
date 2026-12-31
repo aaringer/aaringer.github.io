@@ -138,10 +138,31 @@ groups:
     items:
       - name: NSF Graduate Research Fellowship Program
         url: https://www.nsfgrfp.org
-        desc: First- and second-year graduate students can still apply.
+        desc: You can apply before starting grad school, or once during your first year. Second-year students are no longer eligible. For U.S. citizens, nationals, and permanent residents. The [current rules](https://www.nsf.gov/funding/opportunities/grfp-nsf-graduate-research-fellowship-program) exclude clinical and counseling psychology programs.
       - name: NIH Ruth L. Kirschstein F31 Fellowships
         url: https://researchtraining.nih.gov/programs/fellowships/F31
-        desc: Individual predoctoral fellowships for dissertation research.
+        desc: Individual predoctoral fellowships for dissertation research. For U.S. citizens and permanent residents.
+      - name: National Defense Science and Engineering Graduate (NDSEG) Fellowship
+        url: https://ndseg.sysplus.com
+        desc: Three years of Department of Defense funding in fields that include cognitive, neural, and behavioral sciences. For U.S. citizens and nationals in or near their first two years of graduate study.
+      - name: AAUW American Doctoral Fellowship
+        url: https://www.aauw.org/resources/programs/fellowships-grants/american-doctoral-fellowship-program/
+        desc: A $25,000 award from the American Association of University Women for women in any field who are pursuing their first doctorate. For U.S. citizens, nationals, and permanent residents.
+      - name: AAUW International Fellowships
+        url: https://www.aauw.org/resources/programs/fellowships-grants/aauw-international-fellowships/
+        desc: For women who are not U.S. citizens or permanent residents and are in graduate programs classified as STEM. Check how your psychology program is classified.
+      - name: APA Dissertation Research Award
+        url: https://www.apa.org/about/awards/scidir-dissertre
+        desc: Up to $5,000 for psychology dissertation research. You need an approved proposal and APA graduate student membership, which you can apply for at the same time.
+      - name: APAGS Scholarships, Grants & Awards
+        url: https://www.apa.org/apags/programs/scholarships
+        desc: Awards for graduate student members of the American Psychological Association, with links to other psychology funding.
+      - name: APF/COGDOP Graduate Student Scholarships
+        url: https://ampsychfdn.org/funding/cogdop/
+        desc: Up to $5,000 from the American Psychological Foundation for master's thesis or dissertation research costs. Your department must nominate you, so ask early.
+      - name: Canada Graduate Research Scholarship – Doctoral
+        url: https://nserc-crsng.canada.ca/en/funding-opportunity/canada-graduate-research-scholarship-doctoral-program
+        desc: Replaces the SSHRC Doctoral Fellowships. For Canadian citizens, permanent residents, and protected persons. International students must be enrolled at an eligible Canadian institution.
 
   - title: Research & Writing Tools
     items:

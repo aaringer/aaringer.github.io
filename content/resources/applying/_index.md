@@ -167,7 +167,10 @@ groups:
     items:
       - name: NSF Graduate Research Fellowship Program
         url: https://www.nsfgrfp.org
-        desc: Apply as a senior or in your first years of grad school. Eligibility, deadlines, and guidance.
+        desc: Apply as a college senior, after your bachelor's, or in your first year of grad school. For U.S. citizens, nationals, and permanent residents. Psychology is an eligible field, but the [current rules](https://www.nsf.gov/funding/opportunities/grfp-nsf-graduate-research-fellowship-program) exclude clinical and counseling psychology programs.
+      - name: Paul & Daisy Soros Fellowships for New Americans
+        url: https://pdsoros.org
+        desc: Up to $90,000 over two years for immigrants and children of immigrants age 30 or younger. Apply while you are applying to grad school or before starting your third year. Check the [eligibility rules](https://pdsoros.org/eligibility/) for immigration status requirements.
 
   - title: Applications & Interviews
     intro: Add your favorite guides for CVs, personal statements, and interview prep here.
